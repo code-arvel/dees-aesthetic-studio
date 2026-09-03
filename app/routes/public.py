@@ -7,3 +7,4 @@ public_bp = Blueprint('public', __name__)
 def home():
     return render_template("home.html")
 
+

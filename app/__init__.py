@@ -10,8 +10,13 @@ def create_app():
     app.config.from_object(Config)
     mongo.init_app(app)
 
+
     from app.routes.public import public_bp
     app.register_blueprint(public_bp)
+
+    from app.routes.lashes import lashes_bp
+    app.register_blueprint(lashes_bp, url_prefix='/api')
+
 
     return app
 
