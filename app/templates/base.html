@@ -36,11 +36,8 @@
                      aria-label="Main navigation">
                     <a href="{{ url_for('public.home', _anchor='experience') }}">The experience</a>
                     <a href="{{ url_for('lashes.get_lashes') }}">Lash styles</a>
-                    {% if config.BOOKING_URL %}
-                        <a class="button button-small" href="#booking">Book a visit</a>
-                    {% else %}
-                        <a href="#booking">Booking</a>
-                    {% endif %}
+                    <a href="#booking">Booking</a>
+                    <a class="button button-small" href="#booking">Book a visit</a>
                 </nav>
             </div>
         </header>

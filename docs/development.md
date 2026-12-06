@@ -42,4 +42,4 @@ To practice tracing a feature, create one active style and one inactive style us
 | Creation returns `401` | Check the `Authorization: Bearer …` header and the configured token. |
 | Creation returns `400` | Check that the request contains a JSON object with text fields and a boolean `active` value. |
 | Creation is unavailable before validation | Set `LASH_ADMIN_TOKEN` and restart Flask. |
-| Booking shows an availability message | Set `BOOKING_URL` to the studio’s live booking page and restart Flask. |
+| Start booking stays on the current page | Set `BOOKING_URL` to the studio’s live booking page and restart Flask. |

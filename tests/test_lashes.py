@@ -38,8 +38,6 @@ class LashRoutesTests(unittest.TestCase):
         self.assertEqual(catalog.status_code, 200)
         self.assertIn(b'href="/lashes">Explore lash styles', home.data)
         self.assertIn(b'href="/#experience"', catalog.data)
-        self.assertNotIn(b'href="#"', home.data)
-        self.assertNotIn(b'href="#"', catalog.data)
 
     def test_booking_uses_configured_destination_on_both_pages(self):
         self.app.config["BOOKING_URL"] = "https://example.com/studio/book"
@@ -48,12 +46,15 @@ class LashRoutesTests(unittest.TestCase):
                 response = self.client.get(path)
                 self.assertIn(b'href="https://example.com/studio/book">Start booking', response.data)
 
-    def test_booking_has_a_status_message_when_unconfigured(self):
+    def test_booking_keeps_original_buttons_when_unconfigured(self):
         for path in ("/", "/lashes"):
             with self.subTest(path=path):
                 response = self.client.get(path)
-                self.assertIn(b"Online booking is currently unavailable.", response.data)
-                self.assertNotIn(b"Start booking", response.data)
+                self.assertIn(b'href="#booking">Booking', response.data)
+                self.assertIn(b'href="#booking">Book a visit', response.data)
+                self.assertIn(b'href="#">Start booking', response.data)
+                self.assertNotIn(b"Online booking is currently unavailable.", response.data)
+        self.assertIn(b'href="#booking">Book an appointment', self.client.get("/").data)
 
     def test_html_and_json_catalogs_query_active_styles(self):
         lash = {**self.style, "_id": ObjectId(), "description": "<b>An airy finish</b>"}
@@ -71,7 +72,7 @@ class LashRoutesTests(unittest.TestCase):
         self.collection.find.assert_called_with({"active": True})
 
     def test_empty_catalog(self):
-        self.assertIn(b"no active lash styles", self.client.get("/lashes").data)
+        self.assertIn(b"No lash styles are listed yet.", self.client.get("/lashes").data)
         self.assertEqual(self.client.get("/api/lashes").get_json(), {"lashes": []})
 
     def test_creation_requires_a_valid_admin_bearer_token(self):
@@ -132,7 +133,7 @@ class LashRoutesTests(unittest.TestCase):
 
         self.assertEqual(catalog.status_code, 503)
         self.assertIn(b"Lash styles are temporarily unavailable.", catalog.data)
-        self.assertNotIn(b"no active lash styles", catalog.data)
+        self.assertNotIn(b"No lash styles are listed yet.", catalog.data)
         for response in (listing, creation):
             self.assertEqual(response.status_code, 503)
             self.assertEqual(response.get_json(), {"error": "Lash styles are temporarily unavailable"})

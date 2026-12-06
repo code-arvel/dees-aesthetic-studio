@@ -26,7 +26,7 @@ Set these values in `.env` for local development, then restart Flask after editi
 | `MONGO_URI` | MongoDB connection string with a database name. The example targets the local Compose service. |
 | `SECRET_KEY` | Flask signing key for features that use sessions. Generate a unique value before enabling those features. |
 | `LASH_ADMIN_TOKEN` | Shared bearer token for creating styles. Leave it blank to disable creation. |
-| `BOOKING_URL` | Full HTTPS URL for the studio’s booking page. An empty value displays a booking availability message. |
+| `BOOKING_URL` | Full HTTPS URL for the studio’s booking page. Leave it empty to keep the original placeholder link. |
 
 Generate a separate random value for each secret with `python -c 'import secrets; print(secrets.token_urlsafe(32))'`. Keep real values in `.env` or the deployment environment.
 

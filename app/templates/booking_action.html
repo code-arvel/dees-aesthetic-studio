@@ -1,5 +1,1 @@
-{% if config.BOOKING_URL %}
-    <a class="button button-light" href="{{ config.BOOKING_URL }}">Start booking <span aria-hidden="true">→</span></a>
-{% else %}
-    <p>Online booking is currently unavailable.</p>
-{% endif %}
+<a class="button button-light" href="{{ config.BOOKING_URL or '#' }}">Start booking <span aria-hidden="true">→</span></a>
