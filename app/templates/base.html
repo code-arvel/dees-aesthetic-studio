@@ -1,52 +1,58 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A refined lash studio experience.">
-    <title>{% block title %}Lash Studio{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-    <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
-</head>
-<body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-
-    <header class="site-header">
-        <div class="shell header-inner">
-            <a class="brand" href="{{ url_for('public.home') }}" aria-label="Lash Studio home">
-                <span class="brand-mark" aria-hidden="true">LS</span>
-                <span class="brand-copy">
-                    <span class="brand-name">Lash Studio</span>
-                    <span class="brand-tagline">Artistry for your eyes</span>
-                </span>
-            </a>
-
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-                <span class="sr-only">Open menu</span>
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-            </button>
-
-            <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
-                <a href="#experience">The experience</a>
-                <a href="#styles">Lash styles</a>
-                <a href="#booking">Booking</a>
-                <a class="button button-small" href="#booking">Book a visit</a>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main-content">
-        {% block content %}{% endblock %}
-    </main>
-
-    <footer class="site-footer">
-        <div class="shell footer-inner">
-            <p class="footer-brand">Lash Studio</p>
-            <p>Thoughtful beauty, beautifully considered.</p>
-            <p>&copy; <span data-current-year></span> Lash Studio</p>
-        </div>
-    </footer>
-</body>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="A refined lash studio experience.">
+        <title>{% block title %}Lash Studio{% endblock %}</title>
+        <link rel="stylesheet"
+              href="{{ url_for('static', filename='css/site.css') }}">
+        <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <header class="site-header">
+            <div class="shell header-inner">
+                <a class="brand"
+                   href="{{ url_for("public.home") }}"
+                   aria-label="Lash Studio home">
+                    <span class="brand-mark" aria-hidden="true">LS</span>
+                    <span class="brand-copy">
+                        <span class="brand-name">Lash Studio</span>
+                        <span class="brand-tagline">Artistry for your eyes</span>
+                    </span>
+                </a>
+                <button class="menu-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="site-navigation">
+                    <span class="sr-only">Open menu</span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+                <nav class="site-navigation"
+                     id="site-navigation"
+                     aria-label="Main navigation">
+                    <a href="{{ url_for('public.home', _anchor='experience') }}">The experience</a>
+                    <a href="{{ url_for('lashes.get_lashes') }}">Lash styles</a>
+                    {% if config.BOOKING_URL %}
+                        <a class="button button-small" href="#booking">Book a visit</a>
+                    {% else %}
+                        <a href="#booking">Booking</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+        <main id="main-content">
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="site-footer">
+            <div class="shell footer-inner">
+                <p class="footer-brand">Lash Studio</p>
+                <p>Thoughtful beauty, beautifully considered.</p>
+                <p>© <span data-current-year></span> Lash Studio</p>
+            </div>
+        </footer>
+    </body>
 </html>

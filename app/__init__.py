@@ -4,10 +4,12 @@ from app.extensions import mongo
 
 
 
-def create_app():
+def create_app(config_overrides=None):
     app = Flask(__name__)
 
     app.config.from_object(Config)
+    if config_overrides is not None:
+        app.config.update(config_overrides)
     mongo.init_app(app)
 
 
@@ -15,8 +17,7 @@ def create_app():
     app.register_blueprint(public_bp)
 
     from app.routes.lashes import lashes_bp
-    app.register_blueprint(lashes_bp, url_prefix='/api')
+    app.register_blueprint(lashes_bp)
 
 
     return app
-

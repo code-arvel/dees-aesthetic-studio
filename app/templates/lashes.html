@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Lash Styles | Lash Studio{% endblock %}
+{% block content %}
+    <section class="intro-band" aria-labelledby="lash-gallery-title">
+        <div class="shell intro-grid">
+            <p class="section-number">02 / 03</p>
+            <div>
+                <p class="eyebrow">Find your finish</p>
+                <h1 id="lash-gallery-title">Lash styles made for you.</h1>
+            </div>
+            <p class="intro-copy">Browse our available styles and find the direction that feels most like you. We will refine the details together during your appointment.</p>
+        </div>
+    </section>
+    <section class="styles-section shell" aria-labelledby="available-styles-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">The collection</p>
+                <h2 id="available-styles-title">Explore the available styles.</h2>
+            </div>
+            <p>Every set is tailored to your natural lashes, eye shape, and desired finish.</p>
+        </div>
+        {% if catalog_unavailable %}
+            <div class="style-card" role="status">
+                <div class="style-card-content">
+                    <h3>Lash styles are temporarily unavailable.</h3>
+                    <p>Please check back soon.</p>
+                </div>
+            </div>
+        {% elif lashes %}
+            <div class="style-grid">
+                {% for lash in lashes %}
+                    <article class="style-card">
+                        <div class="style-card-visual" aria-hidden="true">
+                            <span>{{ "%02d"|format(loop.index) }}</span>
+                        </div>
+                        <div class="style-card-content">
+                            <p class="card-label">STYLE {{ "%02d"|format(loop.index) }}</p>
+                            <h3>{{ lash.name }}</h3>
+                            <p>{{ lash.description }}</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="style-card" role="status">
+                <div class="style-card-content">
+                    <p class="card-label">COMING SOON</p>
+                    <h3>Our lash collection is being refreshed.</h3>
+                    <p>There are no active lash styles to display right now. Please check back soon or contact the studio for current options.</p>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+    <section class="booking-band" id="booking" aria-labelledby="booking-title">
+        <div class="shell booking-inner">
+            <div>
+                <p class="eyebrow">Found your direction?</p>
+                <h2 id="booking-title">Make room for a little ritual.</h2>
+            </div>
+            {% include "booking_action.html" %}
+        </div>
+    </section>
+{% endblock %}
