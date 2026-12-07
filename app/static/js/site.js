@@ -21,3 +21,171 @@ if (menuToggle && siteNavigation) {
 document.querySelectorAll('[data-current-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
+
+// The experience: a 20-second wipe, reveal and sliding filmstrip.
+document.querySelectorAll('[data-experience]').forEach((section) => {
+    const stage = section.querySelector('.experience-stage');
+    const overview = section.querySelector('.experience-overview');
+    const feature = section.querySelector('.experience-feature');
+    const film = section.querySelector('.experience-film');
+    const wipe = section.querySelector('.experience-wipe');
+    const pause = section.querySelector('[data-experience-pause]');
+    const cards = [...overview.querySelectorAll('button')];
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = matchMedia('(max-width: 767px)');
+    const captions = [
+        'Airy, fluttering dimension. A soft finish that feels effortlessly yours.',
+        'Clean, considered definition, shaped around your natural beauty.',
+        'A little more texture. A little more drama. Your moment to stand out.'
+    ];
+    const duration = 20000;
+    let animations = [], selected = 0, userPaused = false, onScreen = false;
+    let frame, lastScene;
+    let basePortrait = 0, lastPortraitStep = 0;
+    const ease = 'cubic-bezier(.22,1,.36,1)';
+
+    function portrait(index) {
+        selected = (index + cards.length) % cards.length;
+        const image = cards[selected].querySelector('img');
+        const featured = section.querySelector('[data-feature-image]');
+        featured.src = image.src;
+        featured.alt = image.alt;
+        section.querySelector('[data-feature-name]').textContent = cards[selected].querySelector('.experience-card-label').firstElementChild.textContent;
+        section.querySelector('[data-feature-caption]').textContent = captions[selected];
+    }
+    function scene(featured) {
+        if (lastScene === featured) return;
+        lastScene = featured;
+        overview.inert = featured;
+        overview.setAttribute('aria-hidden', String(featured));
+        feature.inert = !featured;
+        feature.setAttribute('aria-hidden', String(!featured));
+    }
+    function watch() {
+        const time = (animations[0]?.currentTime || 0) % duration;
+        scene(time >= 5500 && time < 18100);
+        // Change the featured portrait midway through each filmstrip movement.
+        const step = mobile.matches ? 0 : [7900, 10100, 12300].filter(at => time >= at).length;
+        if (step !== lastPortraitStep) {
+            portrait(basePortrait + step);
+            lastPortraitStep = step;
+        }
+        frame = requestAnimationFrame(watch);
+    }
+    function playback() {
+        cancelAnimationFrame(frame);
+        basePortrait = selected;
+        lastPortraitStep = 0;
+        const stopped = userPaused || !onScreen || document.hidden;
+        animations.forEach(animation => stopped ? animation.pause() : animation.play());
+        pause.textContent = userPaused ? 'Play' : 'Pause';
+        pause.setAttribute('aria-pressed', String(userPaused));
+        if (!stopped) watch();
+    }
+    function animate(element, frames) {
+        const animation = element.animate(frames, { duration, iterations: Infinity, fill: 'both' });
+        animation.pause();
+        animations.push(animation);
+    }
+    function build() {
+        animations.forEach(animation => animation.cancel());
+        animations = [];
+        cancelAnimationFrame(frame);
+        stage.classList.add('is-enhanced');
+        lastScene = undefined;
+        if (motion.matches) {
+            // Reduced motion: a quiet static gallery, with manual portrait selection.
+            overview.style.opacity = '1'; feature.style.opacity = '0';
+            scene(false);
+            pause.disabled = true;
+            pause.textContent = 'Motion off';
+            return;
+        }
+        pause.disabled = false;
+        overview.style.opacity = ''; feature.style.opacity = '';
+        // First hold, then fade out; return from the right near the end.
+        animate(overview, [
+            {opacity: 1, transform: 'translateX(0)', offset: 0},
+            {opacity: 1, transform: 'translateX(0)', offset: .18},
+            {opacity: 0, transform: 'translateX(-60px)', offset: .2025},
+            {opacity: 0, transform: 'translateX(100%)', offset: .9, easing: ease},
+            {opacity: 1, transform: 'translateX(0)', offset: .96},
+            {opacity: 1, transform: 'translateX(0)', offset: 1}
+        ]);
+        // Wipe grows from the left, holds solid, then retreats to the left.
+        const hidden = mobile.matches ? 'inset(100% 0 0 0)' : 'inset(0 100% 0 0)';
+        animate(wipe, [
+            {clipPath: hidden, offset: 0},
+            {clipPath: hidden, offset: .195, easing: 'cubic-bezier(.76,0,.24,1)'},
+            {clipPath: 'inset(0)', offset: .225},
+            {clipPath: 'inset(0)', offset: .25, easing: 'cubic-bezier(.76,0,.24,1)'},
+            {clipPath: hidden, offset: .28}, {clipPath: hidden, offset: 1}
+        ]);
+        // The featured scene enters once the wipe has cleared.
+        animate(feature, [
+            {opacity: 0, transform: 'translateX(90%)', offset: 0},
+            {opacity: 0, transform: 'translateX(90%)', offset: .285, easing: ease},
+            {opacity: 1, transform: 'translateX(0)', offset: .34},
+            {opacity: 1, transform: 'translateX(0)', offset: .875},
+            {opacity: 0, transform: 'translateX(-120px)', offset: .905},
+            {opacity: 0, transform: 'translateX(-120px)', offset: 1}
+        ]);
+        // Small portraits pass underneath the opaque, higher-layer featured card.
+        if (!mobile.matches) {
+            // Fade the large image through the same timeline, so pause stays synchronized.
+            animate(section.querySelector('[data-feature-image]'), [
+                {opacity: 1, offset: 0},
+                {opacity: 1, offset: .38},
+                {opacity: 0, offset: .395},
+                {opacity: 1, offset: .425},
+                {opacity: 1, offset: .49},
+                {opacity: 0, offset: .505},
+                {opacity: 1, offset: .535},
+                {opacity: 1, offset: .60},
+                {opacity: 0, offset: .615},
+                {opacity: 1, offset: .645},
+                {opacity: 1, offset: 1}
+            ]);
+            const step = film.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(film).gap);
+            animate(film, [
+                {transform: 'translateX(0)', offset: 0},
+                {transform: 'translateX(0)', offset: .38, easing: ease},
+                {transform: `translateX(-${step}px)`, offset: .425},
+                {transform: `translateX(-${step}px)`, offset: .49, easing: ease},
+                {transform: `translateX(-${step * 2}px)`, offset: .535},
+                {transform: `translateX(-${step * 2}px)`, offset: .60, easing: ease},
+                {transform: `translateX(-${step * 3}px)`, offset: .645},
+                {transform: `translateX(-${step * 3}px)`, offset: 1}
+            ]);
+        }
+        scene(false);
+        playback();
+    }
+    function choose(index) {
+        portrait(index);
+        basePortrait = selected;
+        lastPortraitStep = 0;
+        if (motion.matches) {
+            overview.style.opacity = '0'; feature.style.opacity = '1';
+            scene(true);
+        } else {
+            // Jump to the wipe so manual choices get the same reveal.
+            animations.forEach(animation => { animation.currentTime = 3900; });
+            scene(false);
+            playback();
+        }
+    }
+    cards.forEach((card, index) => card.addEventListener('click', () => choose(index)));
+    section.querySelector('[data-experience-prev]').addEventListener('click', () => choose(selected - 1));
+    section.querySelector('[data-experience-next]').addEventListener('click', () => choose(selected + 1));
+    pause.addEventListener('click', () => { userPaused = !userPaused; playback(); });
+    section.addEventListener('focusin', playback);
+    section.addEventListener('focusout', () => requestAnimationFrame(playback));
+    document.addEventListener('visibilitychange', playback);
+    new IntersectionObserver(entries => { onScreen = entries[0].isIntersecting; playback(); }, {threshold: .15}).observe(stage);
+    motion.addEventListener('change', build);
+    mobile.addEventListener('change', build);
+    let resizeTimer;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 200); });
+    build();
+});
