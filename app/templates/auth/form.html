@@ -4,8 +4,11 @@
     "login": "Sign in", "register": "Create your account", "forgot": "Reset your password",
     "reset": "Choose a new password", "verify": "Verify your email"
 }[mode] %}
-{% block title %}{{ heading }} | Lash Studio{% endblock %}
+{% block title %}{{ heading }} | Dee's Aesthetic Studio{% endblock %}
 {% block content %}
+    {% if mode == "login" %}
+        {% include "auth/sign_in.html" %}
+    {% else %}
     <section class="shell flow-page flow-narrow">
         <h1>{{ heading }}</h1>
         <div class="flow-panel">
@@ -51,4 +54,5 @@
             {% endif %}
         </div>
     </section>
+    {% endif %}
 {% endblock %}
