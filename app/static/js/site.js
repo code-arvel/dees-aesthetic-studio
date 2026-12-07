@@ -22,6 +22,21 @@ document.querySelectorAll('[data-current-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
 
+// Keep the pill highlight in sync with homepage section links.
+function updateSectionNavigation() {
+    if (location.pathname !== '/') return;
+    const hash = location.hash || '#experience';
+    document.querySelectorAll('.site-navigation a[href^="/#"]').forEach(link => {
+        if (new URL(link.href).hash === hash) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+window.addEventListener('hashchange', updateSectionNavigation);
+updateSectionNavigation();
+
 // The experience: a 20-second wipe, reveal and sliding filmstrip.
 document.querySelectorAll('[data-experience]').forEach((section) => {
     const stage = section.querySelector('.experience-stage');

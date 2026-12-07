@@ -30,13 +30,14 @@ class LashRoutesTests(unittest.TestCase):
         self.admin_headers = {"Authorization": "Bearer test-admin-token"}
         self.style = {"name": "Soft volume", "description": "An airy finish.", "active": True}
 
-    def test_home_links_to_catalog_and_catalog_links_to_home_experience(self):
+    def test_home_links_to_styles_section_and_catalog_links_to_home_experience(self):
         home = self.client.get("/")
         catalog = self.client.get("/lashes")
 
         self.assertEqual(home.status_code, 200)
         self.assertEqual(catalog.status_code, 200)
-        self.assertIn(b'href="/lashes">Explore lash styles', home.data)
+        self.assertIn(b'href="/#styles">Explore lash styles', home.data)
+        self.assertIn(b'id="styles"', home.data)
         self.assertIn(b'href="/#experience"', catalog.data)
 
     def test_booking_buttons_link_to_in_app_booking_and_sign_in(self):
