@@ -43,7 +43,7 @@ class LashRoutesTests(unittest.TestCase):
         for path in ("/", "/lashes"):
             with self.subTest(path=path):
                 response = self.client.get(path)
-                self.assertIn(b'href="/book">Book a visit', response.data)
+                self.assertRegex(response.data, rb'(?s)<a[^>]*href="/book"[^>]*>\s*<svg\b.*?</svg>\s*<span>Book a visit</span>\s*</a>')
                 self.assertIn(b'href="/book">Start booking', response.data)
         self.assertIn(b'href="/book">Book an appointment', self.client.get("/").data)
         self.assertEqual(self.client.get("/book").location, "/sign-in")

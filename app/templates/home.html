@@ -1,36 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Lash Studio | Artistry for your eyes{% endblock %}
+{% block title %}Dees Aesthetic studio| Artistry for your eyes{% endblock %}
 {% block content %}
-    <section class="hero shell" aria-labelledby="hero-title">
-        <div class="hero-copy">
-            <p class="eyebrow">Lash artistry, made personal</p>
-            <h1 id="hero-title">Your most effortless look starts here.</h1>
-            <p class="hero-intro">Elegant lash extensions designed around your features, your routine, and the way you want to feel when you leave.</p>
-            <div class="hero-actions">
-                <a class="button" href="{{ url_for('booking.new') }}">Book an appointment <span aria-hidden="true">→</span></a>
-                <a class="text-link" href="{{ url_for('lashes.get_lashes') }}">Explore lash styles <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-        <div class="hero-art" aria-label="Lash studio image placeholder">
-            <div class="art-frame art-frame-back"></div>
-            <div class="art-frame art-frame-front">
-                <p>
-                    Signature
-                    <br>
-                    sets
-                </p>
-                <span>01</span>
-            </div>
-            <div class="art-caption">
-                A considered look
-                <br>
-                for every occasion
+    <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image"
+             src="{{ url_for('static', filename='images/dees-hero-editorial.png') }}"
+             alt="Close-up editorial portrait of a woman wearing detailed lash extensions and a blush flower">
+        <div class="hero-wash" aria-hidden="true"></div>
+        <div class="hero-shell shell">
+            <div class="hero-copy">
+                <p class="eyebrow">Dee's Aesthetic Studio</p>
+                <h1 id="hero-title">Your eyes,<br><em>elevated.</em></h1>
+                <p class="hero-intro">Lash artistry with a softer point of view — tailored to your features, your rhythm, and the way you want to feel.</p>
+                <div class="hero-actions">
+                    <a class="button" href="{{ url_for('booking.new') }}">Book an appointment <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="{{ url_for('lashes.get_lashes') }}">Explore lash styles <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
         </div>
     </section>
     <section class="intro-band" id="experience" aria-labelledby="experience-title">
         <div class="shell intro-grid">
-            <p class="section-number">01 / 03</p>
+            <!-- <p class="section-number">01 / 03</p> -->
             <div>
                 <p class="eyebrow">The experience</p>
                 <h2 id="experience-title">Beauty that feels like you.</h2>
