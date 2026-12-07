@@ -1,0 +1,28 @@
+{% extends "admin/layout.html" %}
+{% from "form_fields.html" import csrf_field %}
+{% set heading = "Edit service" if service._id else "Add service" %}
+{% block studio_title %}{{ heading }}{% endblock %}
+{% block studio_content %}
+    <h1>{{ heading }}</h1>
+    <div class="flow-panel flow-narrow">
+        {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+        <form class="flow-form" method="post">
+            {{ csrf_field() }}
+            <label for="service-name">Name</label>
+            <input id="service-name" name="name" value="{{ service.name|default('') }}" maxlength="120" required>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" maxlength="2000" required>{{ service.description|default('') }}</textarea>
+            <label for="duration">Duration in minutes</label>
+            <input id="duration" name="duration_minutes" type="number" value="{{ service.duration_minutes|default('') }}"
+                   min="15" max="480" required>
+            <label class="check-option">
+                <input type="checkbox" name="active" value="true" {% if service.active %}checked{% endif %}>
+                Show in catalog and allow booking
+            </label>
+            <div class="flow-actions">
+                <button class="button" type="submit">Save service</button>
+                <a href="{{ url_for('studio_admin.services') }}">Back to services</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

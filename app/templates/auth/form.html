@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "form_fields.html" import csrf_field %}
+{% set heading = {
+    "login": "Sign in", "register": "Create your account", "forgot": "Reset your password",
+    "reset": "Choose a new password", "verify": "Verify your email"
+}[mode] %}
+{% block title %}{{ heading }} | Lash Studio{% endblock %}
+{% block content %}
+    <section class="shell flow-page flow-narrow">
+        <h1>{{ heading }}</h1>
+        <div class="flow-panel">
+            {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+            {% if mode == "forgot" %}<p>We’ll email you a link to choose a new password.</p>{% endif %}
+            {% if mode == "verify" %}<p>Confirm this email address so you can request an appointment.</p>{% endif %}
+            <form class="flow-form" method="post">
+                {{ csrf_field() }}
+                {% if mode == "register" %}
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" autocomplete="name" value="{{ name|default('') }}" maxlength="100" required>
+                {% endif %}
+                {% if mode in ("login", "register", "forgot") %}
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="{{ 'username' if mode == 'login' else 'email' }}"
+                           value="{{ email|default('') }}" maxlength="254" required>
+                {% endif %}
+                {% if mode in ("login", "register", "reset") %}
+                    <label for="password">{{ "New password" if mode == "reset" else "Password" }}</label>
+                    <input id="password" name="password" type="password" maxlength="128" required
+                           {% if mode == "login" %}autocomplete="current-password"
+                           {% else %}autocomplete="new-password" minlength="12" aria-describedby="password-hint"{% endif %}>
+                    {% if mode != "login" %}<p class="field-hint" id="password-hint">Use at least 12 characters.</p>{% endif %}
+                {% endif %}
+                <button class="button" type="submit">{{ {
+                    "login": "Sign in", "register": "Create account", "forgot": "Email me a reset link",
+                    "reset": "Save password", "verify": "Verify email"
+                }[mode] }}</button>
+            </form>
+            {% if google_enabled and mode in ("login", "register") %}
+                <form method="post" action="{{ url_for('auth.google_login') }}" class="separate-action">
+                    {{ csrf_field() }}
+                    <button class="button button-outline" type="submit">Continue with Google</button>
+                </form>
+            {% endif %}
+        </div>
+        <div class="flow-actions auth-links">
+            {% if mode == "login" %}
+                <a href="{{ url_for('auth.register') }}">Create an account</a>
+                <a href="{{ url_for('auth.forgot') }}">Forgot password?</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Back to sign in</a>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

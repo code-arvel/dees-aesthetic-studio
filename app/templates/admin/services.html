@@ -1,0 +1,26 @@
+{% extends "admin/layout.html" %}
+{% block studio_title %}Services{% endblock %}
+{% block studio_content %}
+    <div class="flow-heading">
+        <h1>Services</h1>
+        <a class="button" href="{{ url_for('studio_admin.service') }}">Add service</a>
+    </div>
+    <section class="flow-panel" aria-label="Lash services">
+        {% for service in services %}
+            <article class="appointment-row appointment-summary">
+                <div>
+                    <h2 class="service-title">{{ service.name }}</h2>
+                    <p>{{ service.description }}</p>
+                    <p class="field-hint">
+                        {% if service.duration_minutes %}{{ service.duration_minutes }} min{% else %}Add a duration to allow booking{% endif %}
+                        · {{ "Visible in catalog" if service.active else "Hidden from catalog" }}
+                    </p>
+                </div>
+                <a class="text-link" href="{{ url_for('studio_admin.service', service_id=service._id) }}"
+                   aria-label="Edit {{ service.name }}">Edit</a>
+            </article>
+        {% else %}
+            <p>Add your first service to list it in the catalog and make it available to book.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

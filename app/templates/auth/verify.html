@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "form_fields.html" import csrf_field, sign_out %}
+{% block title %}Verify your email | Lash Studio{% endblock %}
+{% block content %}
+    <section class="shell flow-page flow-narrow">
+        <h1>Verify your email</h1>
+        <p>Open the verification link sent to <strong>{{ g.user.email }}</strong> to continue booking.</p>
+        <div class="flow-actions">
+            <form method="post" action="{{ url_for('auth.resend_verification') }}">
+                {{ csrf_field() }}
+                <button type="submit" class="button">Resend verification email</button>
+            </form>
+            {{ sign_out() }}
+        </div>
+    </section>
+{% endblock %}

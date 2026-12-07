@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "form_fields.html" import sign_out %}
+{% block title %}{% block studio_title %}Studio dashboard{% endblock %} | Lash Studio{% endblock %}
+{% block content %}
+    <section class="shell flow-page">
+        <nav class="studio-nav flow-actions" aria-label="Studio dashboard">
+            {% for endpoint, label in [
+                ("studio_admin.dashboard", "Appointments"),
+                ("studio_admin.hours", "Working hours"),
+                ("studio_admin.services", "Services")
+            ] %}
+                <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+            {{ sign_out() }}
+        </nav>
+        {% block studio_content %}{% endblock %}
+    </section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "admin/layout.html" %}
+{% from "form_fields.html" import csrf_field %}
+{% block studio_title %}Working hours{% endblock %}
+{% block studio_content %}
+    <h1>Working hours</h1>
+    <div class="flow-columns">
+        <section class="flow-panel">
+            <h2>Weekly hours</h2>
+            <p id="hours-hint">Use 24-hour times in {{ config.STUDIO_TIME_ZONE }}, such as 09:00-12:00, 13:00-17:00. Leave closed days blank.</p>
+            {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+            <form class="flow-form" method="post" aria-describedby="hours-hint">
+                {{ csrf_field() }}
+                {% for weekday in weekdays %}
+                    <div class="hours-row">
+                        <label for="day-{{ loop.index0 }}">{{ weekday }}</label>
+                        <input id="day-{{ loop.index0 }}" name="day_{{ loop.index0 }}" value="{{ values[loop.index0] }}" maxlength="130">
+                    </div>
+                {% endfor %}
+                <button class="button" type="submit">Save hours</button>
+            </form>
+        </section>
+        <section class="flow-panel">
+            <h2>Days off</h2>
+            <p>Block a date from new bookings. Existing appointments keep their times.</p>
+            <form class="flow-form" method="post" action="{{ url_for('studio_admin.closure') }}">
+                {{ csrf_field() }}
+                <label for="closed-day">Date to close</label>
+                <input id="closed-day" name="day" type="date" min="{{ today }}" required>
+                <button class="button" name="action" value="add" type="submit">Add day off</button>
+            </form>
+            {% if closures %}
+                <ul class="closure-list">
+                    {% for day in closures %}
+                        <li class="appointment-row flow-actions">
+                            <time datetime="{{ day }}">{{ day }}</time>
+                            <form method="post" action="{{ url_for('studio_admin.closure') }}">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="day" value="{{ day }}">
+                                <button class="text-button" name="action" value="remove" type="submit"
+                                        aria-label="Remove closure on {{ day }}">Remove</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

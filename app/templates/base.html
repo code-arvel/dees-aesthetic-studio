@@ -36,12 +36,30 @@
                      aria-label="Main navigation">
                     <a href="{{ url_for('public.home', _anchor='experience') }}">The experience</a>
                     <a href="{{ url_for('lashes.get_lashes') }}">Lash styles</a>
-                    <a href="#booking">Booking</a>
-                    <a class="button button-small" href="#booking">Book a visit</a>
+                    {% if g.user and g.user.role == "artist" %}
+                        <a class="button button-small" href="{{ url_for('studio_admin.dashboard') }}">Studio dashboard</a>
+                    {% else %}
+                        {% if g.user %}
+                            <a href="{{ url_for('booking.mine') }}">My appointments</a>
+                        {% else %}
+                            <a href="{{ url_for('auth.login') }}">Sign in</a>
+                        {% endif %}
+                        <a class="button button-small" href="{{ url_for('booking.new') }}">Book a visit</a>
+                    {% endif %}
                 </nav>
             </div>
         </header>
         <main id="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="shell flash-list">
+                        {% for category, message in messages %}
+                            <p class="notice{% if category == 'error' %} notice-error{% endif %}"
+                               role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
             {% block content %}{% endblock %}
         </main>
         <footer class="site-footer">

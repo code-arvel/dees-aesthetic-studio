@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "form_fields.html" import csrf_field %}
+{% block title %}Book an appointment | Lash Studio{% endblock %}
+{% block content %}
+    <section class="shell flow-page">
+        <div class="flow-heading">
+            <div>
+                <h1>Book an appointment</h1>
+                <p>Choose a service and request a time. Your appointment is confirmed after the studio accepts it.</p>
+            </div>
+            <a class="text-link" href="{{ url_for('booking.mine') }}">My appointments</a>
+        </div>
+        {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+        {% if services %}
+            <div class="flow-columns booking-columns">
+                <form class="flow-panel flow-form" method="get">
+                    <h2>Service and date</h2>
+                    <label for="service">Service</label>
+                    <select id="service" name="service" required>
+                        <option value="" {% if not selected %}selected{% endif %} disabled>Choose a lash service</option>
+                        {% for service in services %}
+                            <option value="{{ service._id }}" {% if selected and selected._id == service._id %}selected{% endif %}>
+                                {{ service.name }} · {{ service.duration_minutes }} min
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <label for="day">Date</label>
+                    <input id="day" name="day" type="date" value="{{ day }}" min="{{ first }}" max="{{ last }}" required>
+                    <p class="field-hint">Book at least 24 hours in advance.</p>
+                    <button class="button" type="submit">Show times</button>
+                </form>
+                <div class="flow-panel">
+                    <h2>Available times</h2>
+                    {% if selected %}
+                        <p>{{ selected.name }} · {{ selected.duration_minutes }} min · {{ day.strftime("%A, %d %B") }}</p>
+                        {% if starts %}
+                            <form class="flow-form" method="post">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="service" value="{{ selected._id }}">
+                                <input type="hidden" name="duration" value="{{ selected.duration_minutes }}">
+                                <input type="hidden" name="day" value="{{ day }}">
+                                <fieldset class="slot-fieldset">
+                                    <legend>Choose a studio time</legend>
+                                    <div class="slot-options">
+                                        {% for start in starts %}
+                                            <label class="slot-option">
+                                                <input type="radio" name="start" value="{{ start.isoformat() }}" required>
+                                                {{ start|studio_time("%I:%M %p %Z") }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                </fieldset>
+                                <button class="button" type="submit">Request appointment</button>
+                            </form>
+                        {% else %}
+                            <p>No times are available on this date. Choose another date to see more options.</p>
+                        {% endif %}
+                    {% else %}
+                        <p>Choose a service and date to see the available times.</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p class="flow-panel">No services are listed for booking yet.</p>
+        {% endif %}
+    </section>
+{% endblock %}

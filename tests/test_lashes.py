@@ -24,7 +24,7 @@ class LashRoutesTests(unittest.TestCase):
         self.app = create_app({
             "TESTING": True,
             "LASH_ADMIN_TOKEN": "test-admin-token",
-            "BOOKING_URL": "",
+            "SECRET_KEY": "test-signing-key",
         })
         self.client = self.app.test_client()
         self.admin_headers = {"Authorization": "Bearer test-admin-token"}
@@ -39,22 +39,14 @@ class LashRoutesTests(unittest.TestCase):
         self.assertIn(b'href="/lashes">Explore lash styles', home.data)
         self.assertIn(b'href="/#experience"', catalog.data)
 
-    def test_booking_uses_configured_destination_on_both_pages(self):
-        self.app.config["BOOKING_URL"] = "https://example.com/studio/book"
+    def test_booking_buttons_link_to_in_app_booking_and_sign_in(self):
         for path in ("/", "/lashes"):
             with self.subTest(path=path):
                 response = self.client.get(path)
-                self.assertIn(b'href="https://example.com/studio/book">Start booking', response.data)
-
-    def test_booking_keeps_original_buttons_when_unconfigured(self):
-        for path in ("/", "/lashes"):
-            with self.subTest(path=path):
-                response = self.client.get(path)
-                self.assertIn(b'href="#booking">Booking', response.data)
-                self.assertIn(b'href="#booking">Book a visit', response.data)
-                self.assertIn(b'href="#">Start booking', response.data)
-                self.assertNotIn(b"Online booking is currently unavailable.", response.data)
-        self.assertIn(b'href="#booking">Book an appointment', self.client.get("/").data)
+                self.assertIn(b'href="/book">Book a visit', response.data)
+                self.assertIn(b'href="/book">Start booking', response.data)
+        self.assertIn(b'href="/book">Book an appointment', self.client.get("/").data)
+        self.assertEqual(self.client.get("/book").location, "/sign-in")
 
     def test_html_and_json_catalogs_query_active_styles(self):
         lash = {**self.style, "_id": ObjectId(), "description": "<b>An airy finish</b>"}

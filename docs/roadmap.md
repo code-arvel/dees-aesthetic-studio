@@ -1,15 +1,18 @@
 # Lash Studio roadmap
 
-## Current baseline
+## Launch the booking workflow
 
-The homepage links to the public catalog. The HTML and JSON catalogs share an active-style query. Staff can create styles with an admin token. The booking buttons connect to the studio’s external booking page once its URL is configured.
+| Milestone | Ready when |
+| --- | --- |
+| Customer accounts | A customer can register, verify their email, recover a password, and sign in with Google. |
+| Booking and artist dashboard | The artist has entered her actual services, durations, weekly hours, and upcoming days off. A customer can request a time, track the decision, and cancel within the booking policy. |
+| Staging walkthrough | The artist has reviewed the flow on her phone, verified notifications at both inboxes, and completed the [staging checks](development.md#set-up-staging). |
+| Production release | The studio is using its real domain, scheduled jobs run every minute, and a test appointment goes from request through confirmation. |
 
-## Suggested build order
+Launch when the artist signs off on the workflow. Review the pending queue and the worker logs during the first week.
 
-| Milestone | Scope | Done when |
-| --- | --- | --- |
-| Studio content and booking | Confirm brand assets, real style names and descriptions, and the studio’s booking URL. | A visitor can browse real styles and reach the correct booking service from either page. |
-| Staff catalog management | Confirm who manages styles, then add a staff interface for creating, editing, and publishing them. Choose a staff sign-in method before exposing the interface. | Staff can update and deactivate a style, and public pages reflect the change. |
-| Launch setup | Select hosting, configure a production WSGI server and a separate database, and set environment values. | The deployed app serves its public pages over HTTPS, and the catalog and booking paths pass a smoke test. |
+## After launch
 
-If the studio wants to take bookings directly in this app, define services, duration, availability, cancellations, and confirmation behavior before designing that workflow. External booking can cover the initial release.
+- Add reminders based on how much notice customers need.
+- Add WhatsApp alerts if the artist wants a second notification channel.
+- Review deposit and rescheduling rules with the artist before adding payments or date changes.

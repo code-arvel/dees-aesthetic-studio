@@ -1,10 +1,10 @@
 # Lash Studio
 
-A Flask site for a lash studio. Visitors can browse active styles and continue to the studio’s booking page. Studio staff can add styles through the catalog API.
+A Flask site for a single lash artist. Customers browse services, sign in to request an appointment, and track it from **My appointments**. The artist uses a private dashboard to set hours, manage services, and respond to requests.
 
-## Local setup
+## Run locally
 
-You’ll need Python, Docker, and the Docker Compose plugin. The project was verified with Python 3.14.
+You’ll need Python, Docker, and Docker Compose. The project is tested with Python 3.14 and MongoDB 8.
 
 ```sh
 python3 -m venv .venv
@@ -12,53 +12,53 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 test -e .env || cp .env.example .env
 docker compose up -d mongodb
+```
+
+Generate a local signing key with `python -c 'import secrets; print(secrets.token_urlsafe(32))'` and set it as `SECRET_KEY` in `.env`. Use the example database URL for a fresh project or keep the existing `MONGO_URI` to keep your catalog.
+
+```sh
+flask --app main studio-init
+flask --app main create-artist --name "Lash Artist" --email artist@example.com
 flask --app main run --debug
 ```
 
-Open `http://127.0.0.1:5000` for the homepage and `/lashes` for the catalog. A fresh database shows the catalog’s empty state until you add an active style. The Compose service binds MongoDB to localhost and stores its data in a named volume.
+Visit `http://127.0.0.1:5000` and sign in as the artist. Under **Services**, add a service or give an existing style a duration and make it visible. Under **Working hours**, add hours for at least one future date. Existing styles without a duration remain in the public catalog until you edit them.
+
+Create a separate customer account to test booking, or use the automated integration tests. Local lookup of verification links and background processing commands are in the [development guide](docs/development.md).
 
 ## Configuration
 
-Set these values in `.env` for local development, then restart Flask after editing the file.
-
 | Variable | Purpose |
 | --- | --- |
-| `MONGO_URI` | MongoDB connection string with a database name. The example targets the local Compose service. |
-| `SECRET_KEY` | Flask signing key for features that use sessions. Generate a unique value before enabling those features. |
-| `LASH_ADMIN_TOKEN` | Shared bearer token for creating styles. Leave it blank to disable creation. |
-| `BOOKING_URL` | Full HTTPS URL for the studio’s booking page. Leave it empty to keep the original placeholder link. |
+| `MONGO_URI` | MongoDB connection string with a database name. |
+| `SECRET_KEY` | Random signing key for sessions and forms. |
+| `APP_BASE_URL` | App origin for email links and the Google callback. Use the same address in your browser. |
+| `STUDIO_TIME_ZONE` | IANA time zone for the studio. The example uses `Africa/Lagos`. |
+| `STUDIO_CONTACT_EMAIL` | Public contact address for changes within 24 hours. |
+| `STUDIO_NOTIFICATION_EMAIL` | Artist’s address for appointment alerts. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google web application credentials for **Continue with Google**. |
+| `RESEND_API_KEY`, `MAIL_FROM` | Resend API key and verified sender address. |
+| `LASH_ADMIN_TOKEN` | Optional bearer token for the existing `POST /api/lashes` route. |
 
-Generate a separate random value for each secret with `python -c 'import secrets; print(secrets.token_urlsafe(32))'`. Keep real values in `.env` or the deployment environment.
+Restart the app after editing `.env`. The booking buttons now lead to `/book`. The legacy `BOOKING_URL` variable can be removed from local and deployment configuration.
 
-## Routes
+## Main routes
 
-| Method and path | Behavior |
+| Path | Purpose |
 | --- | --- |
-| `GET /` | Renders the studio homepage. |
-| `GET /lashes` | Renders active styles from MongoDB. |
-| `GET /api/lashes` | Returns active styles as a JSON object with a `lashes` array. |
-| `POST /api/lashes` | Requires the admin bearer token and creates a style. |
+| `/`, `/lashes`, `GET /api/lashes` | Public homepage and active catalog. |
+| `/sign-in`, `/sign-up`, `/forgot-password` | Customer authentication and password recovery. |
+| `/book`, `/appointments` | Service selection, booking requests, and appointment history. |
+| `/admin/`, `/admin/hours`, `/admin/services` | Artist dashboard, weekly hours, closures, and service editor. |
 
-### Add a style locally
+## Checks
 
-After setting `LASH_ADMIN_TOKEN` and restarting Flask, run this example in Bash. Enter the same value when prompted.
-
-```bash
-read -rsp 'Admin token: ' lash_admin_token
-printf '\n'
-printf 'Authorization: Bearer %s\n' "$lash_admin_token" |
-  curl -i --request POST http://127.0.0.1:5000/api/lashes \
-    --header @- \
-    --header 'Content-Type: application/json' \
-    --data '{"name":"Soft volume","description":"Airy, natural-looking dimension.","active":true}'
-unset lash_admin_token
+```sh
+python -m unittest discover -s tests -v
+STUDIO_TEST_MONGO_URI=mongodb://127.0.0.1:27017 python -m unittest discover -s tests -v
 ```
 
-A successful request returns `201 Created`. Set `active` to `false` to keep a new style out of the public catalog. Both `name` and `description` must contain text, and `active` must be a JSON boolean.
+The second command creates and removes isolated test databases. It exercises booking, authentication, the artist dashboard, and email retry logic with real MongoDB and simulated email and Google responses.
 
-## Development
-
-Run the route tests with `python -m unittest discover -s tests -v`. They run with a test double for MongoDB. For a local integration check, create a style using the example above, then confirm it appears on both catalog routes.
-
-- [Development guide](docs/development.md) explains the request flow, testing, and troubleshooting.
-- [Roadmap](docs/roadmap.md) lists the next product decisions and how to verify each milestone.
+- [Development guide](docs/development.md) explains the booking flow, maintenance commands, and staging walkthrough.
+- [Roadmap](docs/roadmap.md) lists what the artist needs to verify before launch and what can follow.

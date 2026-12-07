@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | Lash Studio{% endblock %}
+{% block content %}
+    <section class="shell flow-page flow-narrow">
+        <h1>{{ heading }}</h1>
+        <p>{{ message }}</p>
+        <a class="text-link" href="{{ action|default(url_for('public.home')) }}">{{ label|default("Back to the homepage") }}</a>
+    </section>
+{% endblock %}

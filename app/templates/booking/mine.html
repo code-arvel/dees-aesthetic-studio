@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "form_fields.html" import csrf_field, sign_out %}
+{% macro appointment_details(appointment) %}
+    <div class="appointment-summary">
+        <div>
+            <h3>{{ appointment.service_name }}</h3>
+            <p><time datetime="{{ appointment.start_at.isoformat() }}">{{ appointment.start_at|studio_time }}</time></p>
+        </div>
+        <span class="appointment-status">{{ appointment.status|capitalize }}</span>
+    </div>
+{% endmacro %}
+{% block title %}My appointments | Lash Studio{% endblock %}
+{% block content %}
+    <section class="shell flow-page">
+        <div class="flow-heading">
+            <h1>My appointments</h1>
+            <a class="button" href="{{ url_for('booking.new') }}">Book an appointment</a>
+        </div>
+        <div class="flow-columns">
+            <section class="flow-panel">
+                <h2>Upcoming and pending</h2>
+                {% for appointment in active %}
+                    <article class="appointment-row">
+                        {{ appointment_details(appointment) }}
+                        {% if appointment.status == "pending" or appointment.start_at >= cancellation_cutoff %}
+                            <form method="post" action="{{ url_for('booking.cancel', booking_id=appointment._id) }}">
+                                {{ csrf_field() }}
+                                <button class="text-button" type="submit">
+                                    {{ "Withdraw request" if appointment.status == "pending" else "Cancel appointment" }}
+                                </button>
+                            </form>
+                        {% elif contact_email %}
+                            <p class="field-hint">
+                                For changes within 24 hours, email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.
+                            </p>
+                        {% else %}
+                            <p class="field-hint">Contact the studio for changes within 24 hours.</p>
+                        {% endif %}
+                    </article>
+                {% else %}
+                    <p>You have no upcoming appointments or pending requests.</p>
+                {% endfor %}
+            </section>
+            <section class="flow-panel">
+                <h2>History</h2>
+                {% for appointment in history %}
+                    <article class="appointment-row">{{ appointment_details(appointment) }}</article>
+                {% else %}
+                    <p>You have no past appointments.</p>
+                {% endfor %}
+            </section>
+        </div>
+        <div class="flow-actions auth-links">
+            {% if google_enabled and not g.user.google_sub %}
+                <form method="post" action="{{ url_for('auth.google_link') }}">
+                    {{ csrf_field() }}
+                    <button class="text-button" type="submit">Connect Google</button>
+                </form>
+            {% endif %}
+            {{ sign_out() }}
+        </div>
+    </section>
+{% endblock %}

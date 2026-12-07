@@ -7,7 +7,7 @@
             <h1 id="hero-title">Your most effortless look starts here.</h1>
             <p class="hero-intro">Elegant lash extensions designed around your features, your routine, and the way you want to feel when you leave.</p>
             <div class="hero-actions">
-                <a class="button" href="#booking">Book an appointment <span aria-hidden="true">→</span></a>
+                <a class="button" href="{{ url_for('booking.new') }}">Book an appointment <span aria-hidden="true">→</span></a>
                 <a class="text-link" href="{{ url_for('lashes.get_lashes') }}">Explore lash styles <span aria-hidden="true">→</span></a>
             </div>
         </div>
