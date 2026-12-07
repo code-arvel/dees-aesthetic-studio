@@ -355,9 +355,10 @@ h3 {
 }
 
 .experience-showcase {
+  --experience-stage-width: min(1120px, calc(100vw - clamp(24px, 6vw, 120px) - 24px));
   --experience-wipe: var(--rose);
   --experience-ease: cubic-bezier(.22, 1, .36, 1);
-  padding-block: 80px 60px;
+  padding-block: 56px 20px;
   overflow: hidden;
   background: var(--petal);
 }
@@ -382,7 +383,7 @@ h3 {
   --card-gap: 24px;
   position: relative; isolation: isolate;
   width: min(1120px, calc(100% - 40px)); margin: -12px auto 0;
-  height: clamp(430px, 44vw, 590px);
+  height: calc(min(1120px, 100vw - 40px) * .3875 + 110px);
 }
 .experience-overview { display: flex; gap: var(--card-gap); padding-left: 4%; }
 .experience-card { flex: 0 0 var(--card-width); min-width: 0; margin: 0; padding: 0; border: 0; background: var(--petal); color: var(--ink); text-align: left; font: inherit; }
@@ -397,29 +398,37 @@ button.experience-card { cursor: pointer; }
 .experience-pinned .eyebrow { display: block; font-size: 11px; margin-bottom: 12px; }
 .experience-pinned figcaption p { max-width: 290px; margin: 0; font-size: 13px; color: var(--muted); }
 .experience-film-window { position: absolute; inset: 0 -30vw 0 4%; overflow: hidden; }
-.experience-film { display: flex; gap: var(--card-gap); padding-left: calc(min(1120px, 100vw - 40px) * .33); }
+.experience-film { display: flex; align-items: flex-start; gap: var(--card-gap); padding-left: calc(var(--experience-stage-width) * .33); }
 .experience-film .experience-card { flex-basis: var(--card-width); }
 .experience-note { position: absolute; left: 65%; bottom: 20px; color: var(--muted); font-size: 12px; }
 .experience-wipe { position: absolute; z-index: 5; inset: 0 -30vw 0 0; background: var(--experience-wipe); clip-path: inset(0 100% 0 0); pointer-events: none; }
 @media (min-width: 768px) {
   .experience-showcase > .shell,
   .experience-showcase .experience-stage {
+    width: var(--experience-stage-width);
     margin-left: clamp(24px, 6vw, 120px);
     margin-right: auto;
   }
+  .experience-stage { height: calc(var(--experience-stage-width) * .3875 + 130px); }
 }
 @media (max-width: 767px) {
-  .experience-showcase { padding-block: 56px 36px; }
+  .experience-showcase { padding-block: 40px 16px; }
   .experience-showcase h2 { font-size: clamp(52px, 13vw, 90px); }
   .experience-intro { margin-left: 0; margin-bottom: 28px; }
-  .experience-stage { width: calc(100% - 32px); height: 650px; --card-width: 140px; --card-gap: 16px; }
-  .experience-overview { padding: 0 0 18px; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .experience-overview .experience-card { scroll-snap-align: start; flex-basis: 65%; }
-  .experience-pinned { width: min(65%, 260px); margin-left: 0; }
+  .experience-stage {
+    width: calc(100% - 32px);
+    height: auto;
+    --card-width: 140px; --card-gap: 16px;
+  }
+  .experience-stage[data-scene="featured"] {
+    height: auto;
+  }
+  .experience-overview { display: none; }
+  .experience-feature { position: relative; }
+  .experience-pinned { width: 100%; margin-left: 0; }
   .experience-pinned figcaption { padding-block: 14px; }
-  .experience-film-window { inset: 415px 0 0; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .experience-film { padding-left: 0; }
-  .experience-film .experience-card { scroll-snap-align: start; }
+  .experience-film-window { position: static; overflow: visible; margin-top: 20px; }
+  .experience-film { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding-left: 0; }
   .experience-film .experience-card:nth-child(n+11) { display: none; }
   .experience-note { display: none; }
   .experience-wipe { right: 0; }
@@ -451,6 +460,9 @@ button.experience-card { cursor: pointer; }
 }
 .styles-section {
   padding-block: 110px;
+}
+#styles {
+  padding-top: 40px;
 }
 #styles .section-heading {
   gap: 40px;
@@ -538,6 +550,11 @@ button.experience-card { cursor: pointer; }
 }
 #styles .style-card-content h3 {
   margin-bottom: 12px;
+}
+@media (max-width: 900px) {
+  .header-inner { flex-direction: column; gap: 14px; padding-block: 16px; }
+  .site-navigation { width: 100%; }
+  .brand { flex-shrink: 0; }
 }
 @media (max-width: 720px) {
   #styles .section-heading { margin-bottom: 30px; }
@@ -689,6 +706,18 @@ button.experience-card { cursor: pointer; }
   .hero-intro {
     max-width: 350px;
   }
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .hero-actions .button { flex-shrink: 0; }
+  .hero-actions .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .experience-topline { flex-wrap: wrap; gap: 12px; }
+  .experience-controls { flex-shrink: 0; }
   .intro-grid,
   .style-grid {
     grid-template-columns: 1fr;
@@ -715,6 +744,62 @@ button.experience-card { cursor: pointer; }
   }
 }
 
+@media (max-width: 900px) {
+  .site-header { position: relative; z-index: 10; }
+  .header-inner {
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-height: 80px;
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .brand { min-width: 0; gap: 10px; }
+  .brand-tagline { font-size: 9px; letter-spacing: .8px; }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--rose-dark);
+    cursor: pointer;
+  }
+  .menu-toggle svg { width: 24px; height: 24px; }
+  .menu-close-icon { display: none; }
+  .menu-toggle[aria-expanded="true"] .menu-open-icon { display: none; }
+  .menu-toggle[aria-expanded="true"] .menu-close-icon { display: block; }
+  .has-menu .site-navigation { display: none; }
+  .has-menu .site-navigation.is-open {
+    display: flex;
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px;
+    border-radius: 24px;
+    box-shadow: 0 14px 30px rgba(41, 35, 38, .12);
+  }
+  .has-menu .site-navigation .nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    text-align: left;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

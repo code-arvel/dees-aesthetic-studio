@@ -2,20 +2,26 @@ const menuToggle = document.querySelector('.menu-toggle');
 const siteNavigation = document.querySelector('.site-navigation');
 
 if (menuToggle && siteNavigation) {
-    menuToggle.addEventListener('click', () => {
-        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-        menuToggle.setAttribute('aria-expanded', String(!isOpen));
-        menuToggle.querySelector('.sr-only').textContent = isOpen ? 'Open menu' : 'Close menu';
-        siteNavigation.classList.toggle('is-open', !isOpen);
-    });
+    const header = menuToggle.closest('.site-header');
+    header.classList.add('has-menu');
+    function setMenu(open, restoreFocus = false) {
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
+        siteNavigation.classList.toggle('is-open', open);
+        if (restoreFocus) menuToggle.focus();
+    }
+    menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
 
     siteNavigation.addEventListener('click', (event) => {
-        if (event.target.matches('a')) {
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.querySelector('.sr-only').textContent = 'Open menu';
-            siteNavigation.classList.remove('is-open');
-        }
+        if (event.target.closest('a')) setMenu(false);
     });
+    document.addEventListener('click', event => {
+        if (!header.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') setMenu(false, true);
+    });
+    matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
 }
 
 document.querySelectorAll('[data-current-year]').forEach((element) => {
@@ -84,6 +90,7 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
     const ease = 'cubic-bezier(.22,1,.36,1)';
 
     function alignFilm() {
+        if (mobile.matches) return;
         // Keep the strip's first image aligned with the featured selection.
         for (let i = 0; i < cards.length; i++) {
             if (Number(film.firstElementChild.dataset.filmIndex) === basePortrait) break;
@@ -103,6 +110,7 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
     function scene(featured) {
         if (lastScene === featured) return;
         lastScene = featured;
+        stage.dataset.scene = featured ? 'featured' : 'overview';
         overview.inert = featured;
         overview.setAttribute('aria-hidden', String(featured));
         feature.inert = !featured;
@@ -129,6 +137,7 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
     }
     function playback() {
         cancelAnimationFrame(frame);
+        if (!animations.length) return;
         basePortrait = selected;
         lastPortraitStep = 0;
         lastLoop = 0;
@@ -150,12 +159,13 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         cancelAnimationFrame(frame);
         stage.classList.add('is-enhanced');
         lastScene = undefined;
-        if (motion.matches) {
-            // Reduced motion: a quiet static gallery, with manual portrait selection.
-            overview.style.opacity = '1'; feature.style.opacity = '0';
-            scene(false);
+        if (motion.matches || mobile.matches) {
+            // Phones use a full-width featured portrait and a selectable grid.
+            overview.style.opacity = mobile.matches ? '0' : '1';
+            feature.style.opacity = mobile.matches ? '1' : '0';
+            scene(mobile.matches);
             pause.disabled = true;
-            pause.textContent = 'Motion off';
+            pause.textContent = mobile.matches ? 'Choose a portrait' : 'Motion off';
             return;
         }
         pause.disabled = false;
@@ -224,7 +234,7 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         lastPortraitStep = 0;
         lastLoop = 0;
         alignFilm();
-        if (motion.matches) {
+        if (motion.matches || mobile.matches) {
             overview.style.opacity = '0'; feature.style.opacity = '1';
             scene(true);
         } else {
@@ -235,6 +245,10 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         }
     }
     cards.forEach((card, index) => card.addEventListener('click', () => choose(index)));
+    film.addEventListener('click', event => {
+        const card = event.target.closest('[data-film-index]');
+        if (card) choose(Number(card.dataset.filmIndex));
+    });
     section.querySelector('[data-experience-prev]').addEventListener('click', () => choose(selected - 1));
     section.querySelector('[data-experience-next]').addEventListener('click', () => choose(selected + 1));
     pause.addEventListener('click', () => { userPaused = !userPaused; playback(); });

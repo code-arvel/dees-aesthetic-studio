@@ -61,10 +61,10 @@
                     <div class="experience-film">
                         {% for repeat in range(2) %}
                             {% for image, name, caption, alt in portraits %}
-                                <div class="experience-card" data-film-index="{{ loop.index0 }}">
+                                <button class="experience-card" type="button" data-film-index="{{ loop.index0 }}" aria-label="Feature {{ name }}"{% if repeat > 0 %} tabindex="-1"{% endif %}>
                                     <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="" width="800" height="1000" loading="lazy">
                                     <span class="experience-card-label"><span>{{ name }}</span><span aria-hidden="true">↗</span></span>
-                                </div>
+                                </button>
                             {% endfor %}
                         {% endfor %}
                     </div>
