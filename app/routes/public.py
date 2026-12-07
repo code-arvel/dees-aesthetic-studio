@@ -8,3 +8,8 @@ def home():
     return render_template("home.html")
 
 
+@public_bp.get('/shop')
+def shop():
+    return render_template("shop.html")
+
+

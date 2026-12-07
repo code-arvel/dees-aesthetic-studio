@@ -8,6 +8,7 @@
         <link rel="stylesheet"
               href="{{ url_for('static', filename='css/site.css') }}">
         <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+        {% block page_assets %}{% endblock %}
     </head>
     <body>
         <a class="skip-link" href="#main-content">Skip to content</a>
@@ -36,6 +37,8 @@
                                 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>
                             {% elif icon == 'styles' %}
                                 <path d="M3 10c4 6 14 6 18 0M5 13l-2 3m6-1-1 4m7-4 1 4m3-6 2 3"/>
+                            {% elif icon == 'shop' %}
+                                <path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>
                             {% elif icon == 'calendar' %}
                                 <rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/>
                             {% elif icon == 'dashboard' %}
@@ -50,8 +53,9 @@
                 <nav class="site-navigation"
                      id="site-navigation"
                      aria-label="Main navigation">
-                    {{ nav_item('public.home', 'The experience', 'home', request.blueprint == 'public', 'experience') }}
+                    {{ nav_item('public.home', 'The experience', 'home', request.endpoint == 'public.home', 'experience') }}
                     {{ nav_item('public.home', 'Lash styles', 'styles', false, 'styles') }}
+                    {{ nav_item('public.shop', 'Shop', 'shop', request.endpoint == 'public.shop') }}
                     {% if g.user and g.user.role == "artist" %}
                         {{ nav_item('studio_admin.dashboard', 'Studio dashboard', 'dashboard', request.blueprint == 'studio_admin') }}
                     {% else %}

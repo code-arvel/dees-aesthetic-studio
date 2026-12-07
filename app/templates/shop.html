@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Shop | Dee's Aesthetic Studio{% endblock %}
+{% block page_assets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+    <script src="{{ url_for('static', filename='js/shop.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+{% set products = [
+    ('soft', 'Soft flutter lashes', 'Lashes', 'lash9.jpg', 7500, 'A softer kind of statement.'),
+    ('classic', 'The classic edit', 'Lashes', 'lash4.jpg', 8500, 'A considered finishing touch.'),
+    ('volume', 'Velvet volume', 'Lashes', 'lash7.jpg', 9500, 'Fullness with a little drama.'),
+    ('muse', 'The muse set', 'Lashes', 'lash6.jpg', 9000, 'For your signature look.'),
+    ('care', 'Lash care ritual', 'Aftercare', 'lash2.jpg', 5500, 'Make room for your daily ritual.'),
+    ('tools', 'The finishing kit', 'Accessories', 'lash3.jpg', 4500, 'The little details, beautifully considered.')
+] %}
+<section class="shop-store shell flow-page" aria-labelledby="shop-title">
+    <div class="shop-toolbar">
+        <button class="shop-bag" type="button" data-open-bag aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+            Your bag <span data-bag-count>0</span>
+        </button>
+    </div>
+    <div class="shop-introduction">
+        <div class="shop-editorial">
+            <h1 id="shop-title">Your everyday.<br><em>A little elevated.</em></h1>
+            <p>Lash looks and little rituals for your beauty shelf. Find something that feels like you.</p>
+            <a class="shop-text-link" href="#collection">Explore the collection <span aria-hidden="true">↘</span></a>
+        </div>
+        <a class="shop-feature" href="#collection" aria-label="Explore the lash collection">
+            <img src="{{ url_for('static', filename='images/lash6.jpg') }}" alt="Beauty portrait showing long, curled lashes" width="736" height="736">
+            <div class="shop-feature-copy">
+                <p>Small details.<br><em>Big energy.</em></p>
+                <span class="shop-feature-link">Find your finish <span aria-hidden="true">↗</span></span>
+            </div>
+        </a>
+    </div>
+    <div class="shop-collection" id="collection">
+        <div class="shop-collection-heading">
+            <div><p class="eyebrow">Pick your favourites</p><h2>The beauty edit.</h2></div>
+        </div>
+        <div class="shop-filter-row">
+            <div class="shop-filters" role="group" aria-label="Filter products">
+                {% for category in ['All', 'Lashes', 'Aftercare', 'Accessories'] %}
+                    <button type="button" data-category="{{ category }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="shop-products">
+            {% for id, name, category, image, price, description in products %}
+                <article class="shop-product" data-product="{{ id }}" data-category="{{ category }}" data-name="{{ name }}" data-price="{{ price }}">
+                    <div class="shop-product-image">
+                        <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ name }} — illustrative lash photography" width="800" height="1000" loading="lazy">
+                        <span class="shop-product-tag">{{ category }}</span>
+                        <span class="shop-product-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+                    </div>
+                    <div class="shop-product-copy">
+                        <h3>{{ name }}</h3><p>{{ description }}</p>
+                        <div class="shop-product-bottom">
+                            <span class="shop-price">₦{{ '{:,}'.format(price) }}<small>Sample price</small></span>
+                            <button type="button" data-add="{{ id }}" aria-label="Add {{ name }} to preview bag">Add to bag <span aria-hidden="true">+</span></button>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        <p class="sr-only" data-shop-status role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div class="shop-bottom-note"><span aria-hidden="true">✳</span><p>Not sure which look is yours?<br><a href="{{ url_for('booking.new') }}">Let’s find it together at the studio ↗</a></p></div>
+</section>
+<dialog class="shop-bag-dialog" aria-labelledby="bag-title">
+    <div class="shop-bag-header"><div><p class="eyebrow">Your little collection</p><h2 id="bag-title">In your bag.</h2></div><button type="button" data-close-bag aria-label="Close bag">×</button></div>
+    <p class="shop-bag-disclaimer">This is a preview bag. Products and prices are samples; no orders or payments are taken.</p>
+    <div data-bag-items class="shop-bag-items"></div>
+    <div class="shop-bag-total"><span>Sample subtotal</span><strong data-bag-total>₦0</strong></div>
+    <button class="button" type="button" data-close-bag>Continue exploring <span aria-hidden="true">↗</span></button>
+</dialog>
+{% endblock %}
