@@ -286,6 +286,9 @@ h3 {
   align-items: center;
   gap: 24px;
 }
+.hero-actions .button {
+  border-radius: 999px;
+}
 @keyframes hero-drift {
   from { transform: scale(1); }
   to { transform: scale(1.04); }
