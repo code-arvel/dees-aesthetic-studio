@@ -31,27 +31,38 @@
             <h2 id="experience-title">Beauty that<br><em>feels like you.</em></h2>
             <p class="experience-intro">From your first consultation to your final mirror moment, every appointment is calm, considered, and tailored to you.</p>
         </div>
-        {% set portraits = [('soft', 'Soft volume', 'Airy, fluttering dimension. A soft finish that feels effortlessly yours.', 'Woman with natural curls wearing soft volume lashes'), ('classic', 'Defined classic', 'Clean, considered definition, shaped around your natural beauty.', 'Woman with sleek hair wearing classic lash extensions'), ('glamour', 'Full glamour', 'A little more texture. A little more drama. Your moment to stand out.', 'Woman with textured hair wearing full glamour lashes')] %}
+        {% set portraits = [
+            ('lash11.jpg', 'Effortless beauty', 'A considered finish, with every lash in place.', 'Reclining woman with closed eyes showing curled lash extensions'),
+            ('lash2.jpg', 'The ritual', 'A quiet moment for you, with every detail considered.', 'Lash artist applying extensions to a reclining woman'),
+            ('lash3.jpg', 'The artistry', 'Thoughtful detail, one lash at a time.', 'Close-up of lash extensions being carefully applied with tweezers'),
+            ('lash4.jpg', 'Flutter & definition', 'Find the finish that complements your eyes.', 'Close-up of an open eye with curled lash extensions'),
+            ('lash5.jpg', 'Beautiful dimension', 'Texture and depth for a look that feels like you.', 'Side view of a brown eye framed by long lashes'),
+            ('lash6.jpg', 'Your signature', 'An expressive finish, made personal.', 'Woman wearing prominent curled lash extensions'),
+            ('lash7.jpg', 'A fuller finish', 'A little more fullness. A little more presence.', 'Detailed close-up of a full lash extension set'),
+            ('lash8.jpg', 'A touch of drama', 'Bold lash inspiration for your spotlight moments.', 'Two close-up views of dramatic lashes with pink eye makeup'),
+            ('lash9.jpg', 'Softly defined', 'An effortless-looking finish with delicate definition.', 'Brown eye with softly fanned lash extensions'),
+            ('lash10.jpg', 'The final detail', 'That final mirror moment, worth making time for.', 'Reclining woman with eyes closed showing her finished lash set')
+        ] %}
         <div class="experience-stage" aria-label="Lash artistry inspiration">
             <div class="experience-overview">
                 {% for image, name, caption, alt in portraits %}
-                    <button class="experience-card" type="button" data-experience-select="{{ loop.index0 }}" aria-label="Feature {{ name }}">
-                        <img src="{{ url_for('static', filename='images/experience-' ~ image ~ '.png') }}" alt="{{ alt }}" width="1122" height="1402" loading="lazy">
+                    <button class="experience-card" type="button" data-experience-select="{{ loop.index0 }}" data-caption="{{ caption }}" aria-label="Feature {{ name }}">
+                        <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ alt }}" width="800" height="1000" loading="lazy">
                         <span class="experience-card-label"><span>{{ name }}</span><span aria-hidden="true">↗</span></span>
                     </button>
                 {% endfor %}
             </div>
             <div class="experience-feature" aria-hidden="true" inert>
                 <figure class="experience-pinned">
-                    <img data-feature-image src="{{ url_for('static', filename='images/experience-soft.png') }}" alt="Woman with natural curls wearing soft volume lashes" width="1122" height="1402" loading="lazy">
-                    <figcaption><span class="eyebrow" data-feature-name>Soft volume</span><p data-feature-caption>{{ portraits[0][2] }}</p></figcaption>
+                    <img data-feature-image src="{{ url_for('static', filename='images/' ~ portraits[0][0]) }}" alt="{{ portraits[0][3] }}" width="800" height="1000" loading="lazy">
+                    <figcaption><span class="eyebrow" data-feature-name>{{ portraits[0][1] }}</span><p data-feature-caption>{{ portraits[0][2] }}</p></figcaption>
                 </figure>
                 <div class="experience-film-window">
                     <div class="experience-film">
-                        {% for repeat in range(3) %}
+                        {% for repeat in range(2) %}
                             {% for image, name, caption, alt in portraits %}
-                                <div class="experience-card">
-                                    <img src="{{ url_for('static', filename='images/experience-' ~ image ~ '.png') }}" alt="" width="1122" height="1402" loading="lazy">
+                                <div class="experience-card" data-film-index="{{ loop.index0 }}">
+                                    <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="" width="800" height="1000" loading="lazy">
                                     <span class="experience-card-label"><span>{{ name }}</span><span aria-hidden="true">↗</span></span>
                                 </div>
                             {% endfor %}
@@ -74,7 +85,7 @@
         </div>
         <div class="style-grid">
             <article class="style-card style-card-soft">
-                <div class="style-card-visual" aria-hidden="true"><span>Soft</span></div>
+                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/lash9.jpg') }}" alt="Softly fanned lashes around a brown eye" width="554" height="674" loading="lazy"><span>Soft</span></div>
                 <div class="style-card-content">
                     <p class="card-label">01</p>
                     <h3>Soft volume</h3>
@@ -82,7 +93,7 @@
                 </div>
             </article>
             <article class="style-card style-card-defined">
-                <div class="style-card-visual" aria-hidden="true"><span>Defined</span></div>
+                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/lash4.jpg') }}" alt="Close-up of curled, defined lash extensions" width="736" height="1185" loading="lazy"><span>Defined</span></div>
                 <div class="style-card-content">
                     <p class="card-label">02</p>
                     <h3>Defined classic</h3>
@@ -90,7 +101,7 @@
                 </div>
             </article>
             <article class="style-card style-card-bold">
-                <div class="style-card-visual" aria-hidden="true"><span>Bold</span></div>
+                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/lash7.jpg') }}" alt="Close-up of a full, dramatic lash set" width="1199" height="1329" loading="lazy"><span>Bold</span></div>
                 <div class="style-card-content">
                     <p class="card-label">03</p>
                     <h3>Full glamour</h3>

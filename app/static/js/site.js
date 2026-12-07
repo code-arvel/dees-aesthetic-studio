@@ -37,6 +37,35 @@ function updateSectionNavigation() {
 window.addEventListener('hashchange', updateSectionNavigation);
 updateSectionNavigation();
 
+// Reveal the heading and each style card once as they enter the viewport.
+const stylesSection = document.querySelector('#styles');
+if (stylesSection && 'IntersectionObserver' in window) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const elements = [...stylesSection.querySelectorAll('.section-heading, .style-card')];
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+        });
+    }, {threshold: .12, rootMargin: '0px 0px -24px 0px'});
+
+    if (!reducedMotion.matches) {
+        elements.forEach((element, index) => {
+            // Stagger the desktop row; mobile cards reveal individually.
+            const delay = matchMedia('(min-width: 721px)').matches ? Math.max(0, index - 1) * 120 : 0;
+            element.style.setProperty('--reveal-delay', `${delay}ms`);
+            element.classList.add('scroll-reveal');
+            observer.observe(element);
+        });
+    }
+    reducedMotion.addEventListener('change', () => {
+        if (!reducedMotion.matches) return;
+        observer.disconnect();
+        elements.forEach(element => element.classList.add('is-revealed'));
+    });
+}
+
 // The experience: a 20-second wipe, reveal and sliding filmstrip.
 document.querySelectorAll('[data-experience]').forEach((section) => {
     const stage = section.querySelector('.experience-stage');
@@ -48,16 +77,19 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
     const cards = [...overview.querySelectorAll('button')];
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = matchMedia('(max-width: 767px)');
-    const captions = [
-        'Airy, fluttering dimension. A soft finish that feels effortlessly yours.',
-        'Clean, considered definition, shaped around your natural beauty.',
-        'A little more texture. A little more drama. Your moment to stand out.'
-    ];
     const duration = 20000;
     let animations = [], selected = 0, userPaused = false, onScreen = false;
     let frame, lastScene;
-    let basePortrait = 0, lastPortraitStep = 0;
+    let basePortrait = 0, lastPortraitStep = 0, lastLoop = 0;
     const ease = 'cubic-bezier(.22,1,.36,1)';
+
+    function alignFilm() {
+        // Keep the strip's first image aligned with the featured selection.
+        for (let i = 0; i < cards.length; i++) {
+            if (Number(film.firstElementChild.dataset.filmIndex) === basePortrait) break;
+            film.append(film.firstElementChild);
+        }
+    }
 
     function portrait(index) {
         selected = (index + cards.length) % cards.length;
@@ -66,7 +98,7 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         featured.src = image.src;
         featured.alt = image.alt;
         section.querySelector('[data-feature-name]').textContent = cards[selected].querySelector('.experience-card-label').firstElementChild.textContent;
-        section.querySelector('[data-feature-caption]').textContent = captions[selected];
+        section.querySelector('[data-feature-caption]').textContent = cards[selected].dataset.caption;
     }
     function scene(featured) {
         if (lastScene === featured) return;
@@ -77,7 +109,15 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         feature.setAttribute('aria-hidden', String(!featured));
     }
     function watch() {
-        const time = (animations[0]?.currentTime || 0) % duration;
+        const elapsed = animations[0]?.currentTime || 0;
+        const loop = Math.floor(elapsed / duration);
+        const time = elapsed % duration;
+        if (loop > lastLoop) {
+            basePortrait = (basePortrait + (loop - lastLoop) * 3) % cards.length;
+            lastLoop = loop;
+            lastPortraitStep = -1;
+            alignFilm();
+        }
         scene(time >= 5500 && time < 18100);
         // Change the featured portrait midway through each filmstrip movement.
         const step = mobile.matches ? 0 : [7900, 10100, 12300].filter(at => time >= at).length;
@@ -91,6 +131,8 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         cancelAnimationFrame(frame);
         basePortrait = selected;
         lastPortraitStep = 0;
+        lastLoop = 0;
+        alignFilm();
         const stopped = userPaused || !onScreen || document.hidden;
         animations.forEach(animation => stopped ? animation.pause() : animation.play());
         pause.textContent = userPaused ? 'Play' : 'Pause';
@@ -180,6 +222,8 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         portrait(index);
         basePortrait = selected;
         lastPortraitStep = 0;
+        lastLoop = 0;
+        alignFilm();
         if (motion.matches) {
             overview.style.opacity = '0'; feature.style.opacity = '1';
             scene(true);
