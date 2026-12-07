@@ -43,11 +43,11 @@ function updateSectionNavigation() {
 window.addEventListener('hashchange', updateSectionNavigation);
 updateSectionNavigation();
 
-// Reveal the heading and each style card once as they enter the viewport.
-const stylesSection = document.querySelector('#styles');
-if (stylesSection && 'IntersectionObserver' in window) {
+// Reveal homepage content below the hero as it enters the viewport.
+if (document.querySelector('.hero') && 'IntersectionObserver' in window) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const elements = [...stylesSection.querySelectorAll('.section-heading, .style-card')];
+    const elements = [...document.querySelectorAll('#experience > .shell, #experience .experience-stage, #styles .section-heading, #styles .style-card, .booking-inner, .footer-inner')];
+    const styleCards = [...document.querySelectorAll('#styles .style-card')];
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
@@ -57,9 +57,9 @@ if (stylesSection && 'IntersectionObserver' in window) {
     }, {threshold: .12, rootMargin: '0px 0px -24px 0px'});
 
     if (!reducedMotion.matches) {
-        elements.forEach((element, index) => {
+        elements.forEach(element => {
             // Stagger the desktop row; mobile cards reveal individually.
-            const delay = matchMedia('(min-width: 721px)').matches ? Math.max(0, index - 1) * 120 : 0;
+            const delay = matchMedia('(min-width: 721px)').matches ? Math.max(0, styleCards.indexOf(element)) * 120 : 0;
             element.style.setProperty('--reveal-delay', `${delay}ms`);
             element.classList.add('scroll-reveal');
             observer.observe(element);

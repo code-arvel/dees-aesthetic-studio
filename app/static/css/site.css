@@ -427,8 +427,15 @@ button.experience-card { cursor: pointer; }
   .experience-feature { position: relative; }
   .experience-pinned { width: 100%; margin-left: 0; }
   .experience-pinned figcaption { padding-block: 14px; }
-  .experience-film-window { position: static; overflow: visible; margin-top: 20px; }
-  .experience-film { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding-left: 0; }
+  .experience-film-window {
+    position: static;
+    overflow-x: auto;
+    margin-top: 20px;
+    padding-bottom: 12px;
+    scroll-snap-type: x mandatory;
+  }
+  .experience-film { display: flex; gap: 16px; padding-left: 0; }
+  .experience-film .experience-card { scroll-snap-align: start; }
   .experience-film .experience-card:nth-child(n+11) { display: none; }
   .experience-note { display: none; }
   .experience-wipe { right: 0; }
@@ -469,13 +476,13 @@ button.experience-card { cursor: pointer; }
   margin-bottom: 40px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #styles .scroll-reveal {
+  .scroll-reveal {
     opacity: 0;
     transform: translateY(32px);
     transition: opacity 700ms ease, transform 700ms cubic-bezier(.22, 1, .36, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  #styles .scroll-reveal.is-revealed {
+  .scroll-reveal.is-revealed {
     opacity: 1;
     transform: translateY(0);
   }
@@ -684,7 +691,7 @@ button.experience-card { cursor: pointer; }
     overflow-wrap: anywhere;
   }
   .hero {
-    min-height: 720px;
+    min-height: calc(100svh - 80px);
   }
   .hero-image {
     object-position: 64% center;
@@ -693,7 +700,7 @@ button.experience-card { cursor: pointer; }
     background: linear-gradient(180deg, rgba(246, 224, 218, 0.95) 0%, rgba(246, 224, 218, 0.72) 46%, rgba(39, 25, 29, 0.18) 100%);
   }
   .hero-shell {
-    min-height: 720px;
+    min-height: inherit;
     align-items: flex-start;
     padding-block: 76px 140px;
   }
