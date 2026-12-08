@@ -5,6 +5,11 @@
     "reset": "Choose a new password", "verify": "Verify your email"
 }[mode] %}
 {% block title %}{{ heading }} | Dee's Aesthetic Studio{% endblock %}
+{% block page_assets %}
+    {% if mode in ("login", "register") %}
+        <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+    {% endif %}
+{% endblock %}
 {% block content %}
     {% if mode in ("login", "register") %}
         {% include "auth/sign_in.html" %}

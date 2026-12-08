@@ -28,15 +28,15 @@ document.querySelectorAll('[data-current-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
 
-document.querySelectorAll('[data-password-toggle]').forEach(button => {
-    button.addEventListener('click', () => {
-        const field = document.getElementById(button.getAttribute('aria-controls'));
-        const visible = field.type === 'password';
-        field.type = visible ? 'text' : 'password';
-        button.textContent = visible ? 'Hide' : 'Show';
-        button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
-        button.setAttribute('aria-pressed', String(visible));
-    });
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-password-toggle]');
+    if (!button) return;
+    const field = document.getElementById(button.getAttribute('aria-controls'));
+    const visible = field.type === 'password';
+    field.type = visible ? 'text' : 'password';
+    button.textContent = visible ? 'Hide' : 'Show';
+    button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+    button.setAttribute('aria-pressed', String(visible));
 });
 
 // Keep the pill highlight in sync with homepage section links.
