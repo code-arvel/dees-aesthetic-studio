@@ -40,9 +40,10 @@ document.querySelectorAll('[data-password-toggle]').forEach(button => {
 });
 
 // Keep the pill highlight in sync with homepage section links.
+let clickedSectionHash = '';
 function updateSectionNavigation() {
     if (location.pathname !== '/') return;
-    const hash = location.hash || '#experience';
+    const hash = location.hash === clickedSectionHash ? clickedSectionHash : '';
     document.querySelectorAll('.site-navigation a[href^="/#"]').forEach(link => {
         if (new URL(link.href).hash === hash) {
             link.setAttribute('aria-current', 'location');
@@ -51,6 +52,15 @@ function updateSectionNavigation() {
         }
     });
 }
+document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || location.pathname !== '/') return;
+    const target = new URL(link.href, location.href);
+    if (target.origin !== location.origin || target.pathname !== '/' || !['#experience', '#styles'].includes(target.hash)) return;
+    clickedSectionHash = target.hash;
+    // Also handle selecting the same link when its hash is already in the URL.
+    requestAnimationFrame(updateSectionNavigation);
+});
 window.addEventListener('hashchange', updateSectionNavigation);
 updateSectionNavigation();
 
