@@ -83,18 +83,17 @@ if (document.querySelector('.hero') && 'IntersectionObserver' in window) {
     });
 }
 
-// The experience: a 20-second wipe, reveal and sliding filmstrip.
+// The experience: a continuous portrait slideshow and sliding filmstrip.
 document.querySelectorAll('[data-experience]').forEach((section) => {
     const stage = section.querySelector('.experience-stage');
     const overview = section.querySelector('.experience-overview');
     const feature = section.querySelector('.experience-feature');
     const film = section.querySelector('.experience-film');
-    const wipe = section.querySelector('.experience-wipe');
     const pause = section.querySelector('[data-experience-pause]');
     const cards = [...overview.querySelectorAll('button')];
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = matchMedia('(max-width: 767px)');
-    const duration = 20000;
+    const duration = 12000;
     let animations = [], selected = 0, userPaused = false, onScreen = false;
     let frame, lastScene;
     let basePortrait = 0, lastPortraitStep = 0, lastLoop = 0;
@@ -137,9 +136,8 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
             lastPortraitStep = -1;
             alignFilm();
         }
-        scene(time >= 5500 && time < 18100);
         // Change the featured portrait midway through each filmstrip movement.
-        const step = mobile.matches ? 0 : [7900, 10100, 12300].filter(at => time >= at).length;
+        const step = [3300, 6300, 9300].filter(at => time >= at).length;
         if (step !== lastPortraitStep) {
             portrait(basePortrait + step);
             lastPortraitStep = step;
@@ -149,10 +147,6 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
     function playback() {
         cancelAnimationFrame(frame);
         if (!animations.length) return;
-        basePortrait = selected;
-        lastPortraitStep = 0;
-        lastLoop = 0;
-        alignFilm();
         const stopped = userPaused || !onScreen || document.hidden;
         animations.forEach(animation => stopped ? animation.pause() : animation.play());
         pause.textContent = userPaused ? 'Play' : 'Pause';
@@ -170,73 +164,48 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
         cancelAnimationFrame(frame);
         stage.classList.add('is-enhanced');
         lastScene = undefined;
+        basePortrait = selected;
+        lastPortraitStep = 0;
+        lastLoop = 0;
+        alignFilm();
+        overview.style.opacity = '0';
+        feature.style.opacity = '1';
+        scene(true);
         if (motion.matches || mobile.matches) {
-            // Phones use a full-width featured portrait and a selectable grid.
-            overview.style.opacity = mobile.matches ? '0' : '1';
-            feature.style.opacity = mobile.matches ? '1' : '0';
-            scene(mobile.matches);
+            // Phones and reduced-motion visitors select portraits manually.
             pause.disabled = true;
             pause.textContent = mobile.matches ? 'Choose a portrait' : 'Motion off';
             return;
         }
         pause.disabled = false;
-        overview.style.opacity = ''; feature.style.opacity = '';
-        // First hold, then fade out; return from the right near the end.
-        animate(overview, [
-            {opacity: 1, transform: 'translateX(0)', offset: 0},
-            {opacity: 1, transform: 'translateX(0)', offset: .18},
-            {opacity: 0, transform: 'translateX(-60px)', offset: .2025},
-            {opacity: 0, transform: 'translateX(100%)', offset: .9, easing: ease},
-            {opacity: 1, transform: 'translateX(0)', offset: .96},
-            {opacity: 1, transform: 'translateX(0)', offset: 1}
-        ]);
-        // Wipe grows from the left, holds solid, then retreats to the left.
-        const hidden = mobile.matches ? 'inset(100% 0 0 0)' : 'inset(0 100% 0 0)';
-        animate(wipe, [
-            {clipPath: hidden, offset: 0},
-            {clipPath: hidden, offset: .195, easing: 'cubic-bezier(.76,0,.24,1)'},
-            {clipPath: 'inset(0)', offset: .225},
-            {clipPath: 'inset(0)', offset: .25, easing: 'cubic-bezier(.76,0,.24,1)'},
-            {clipPath: hidden, offset: .28}, {clipPath: hidden, offset: 1}
-        ]);
-        // The featured scene enters once the wipe has cleared.
-        animate(feature, [
-            {opacity: 0, transform: 'translateX(90%)', offset: 0},
-            {opacity: 0, transform: 'translateX(90%)', offset: .285, easing: ease},
-            {opacity: 1, transform: 'translateX(0)', offset: .34},
-            {opacity: 1, transform: 'translateX(0)', offset: .875},
-            {opacity: 0, transform: 'translateX(-120px)', offset: .905},
-            {opacity: 0, transform: 'translateX(-120px)', offset: 1}
-        ]);
         // Small portraits pass underneath the opaque, higher-layer featured card.
         if (!mobile.matches) {
             // Fade the large image through the same timeline, so pause stays synchronized.
             animate(section.querySelector('[data-feature-image]'), [
                 {opacity: 1, offset: 0},
-                {opacity: 1, offset: .38},
-                {opacity: 0, offset: .395},
-                {opacity: 1, offset: .425},
-                {opacity: 1, offset: .49},
-                {opacity: 0, offset: .505},
-                {opacity: 1, offset: .535},
-                {opacity: 1, offset: .60},
-                {opacity: 0, offset: .615},
-                {opacity: 1, offset: .645},
+                {opacity: 1, offset: .25},
+                {opacity: 0, offset: .275},
+                {opacity: 1, offset: .325},
+                {opacity: 1, offset: .50},
+                {opacity: 0, offset: .525},
+                {opacity: 1, offset: .575},
+                {opacity: 1, offset: .75},
+                {opacity: 0, offset: .775},
+                {opacity: 1, offset: .825},
                 {opacity: 1, offset: 1}
             ]);
             const step = film.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(film).gap);
             animate(film, [
                 {transform: 'translateX(0)', offset: 0},
-                {transform: 'translateX(0)', offset: .38, easing: ease},
-                {transform: `translateX(-${step}px)`, offset: .425},
-                {transform: `translateX(-${step}px)`, offset: .49, easing: ease},
-                {transform: `translateX(-${step * 2}px)`, offset: .535},
-                {transform: `translateX(-${step * 2}px)`, offset: .60, easing: ease},
-                {transform: `translateX(-${step * 3}px)`, offset: .645},
+                {transform: 'translateX(0)', offset: .25, easing: ease},
+                {transform: `translateX(-${step}px)`, offset: .325},
+                {transform: `translateX(-${step}px)`, offset: .50, easing: ease},
+                {transform: `translateX(-${step * 2}px)`, offset: .575},
+                {transform: `translateX(-${step * 2}px)`, offset: .75, easing: ease},
+                {transform: `translateX(-${step * 3}px)`, offset: .825},
                 {transform: `translateX(-${step * 3}px)`, offset: 1}
             ]);
         }
-        scene(false);
         playback();
     }
     function choose(index) {
@@ -249,9 +218,7 @@ document.querySelectorAll('[data-experience]').forEach((section) => {
             overview.style.opacity = '0'; feature.style.opacity = '1';
             scene(true);
         } else {
-            // Jump to the wipe so manual choices get the same reveal.
-            animations.forEach(animation => { animation.currentTime = 3900; });
-            scene(false);
+            animations.forEach(animation => { animation.currentTime = 0; });
             playback();
         }
     }

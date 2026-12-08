@@ -358,8 +358,6 @@ h3 {
 
 .experience-showcase {
   --experience-stage-width: min(1120px, calc(100vw - clamp(24px, 6vw, 120px) - 24px));
-  --experience-wipe: var(--rose);
-  --experience-ease: cubic-bezier(.22, 1, .36, 1);
   padding-block: 56px 20px;
   overflow: hidden;
   background: var(--petal);
@@ -394,6 +392,7 @@ button.experience-card { cursor: pointer; }
 .experience-card-label { display: flex; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px dotted var(--line); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 .experience-feature { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
 .experience-stage.is-enhanced .experience-feature { visibility: visible; }
+.experience-stage.is-enhanced .experience-overview { display: none; }
 .experience-pinned { position: relative; z-index: 3; width: 31%; margin: 0 0 0 4%; background: var(--petal); }
 .experience-pinned > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .experience-pinned figcaption { padding: 22px 16px 16px 0; background: var(--petal); }
@@ -403,7 +402,6 @@ button.experience-card { cursor: pointer; }
 .experience-film { display: flex; align-items: flex-start; gap: var(--card-gap); padding-left: calc(var(--experience-stage-width) * .33); }
 .experience-film .experience-card { flex-basis: var(--card-width); }
 .experience-note { position: absolute; left: 65%; bottom: 20px; color: var(--muted); font-size: 12px; }
-.experience-wipe { position: absolute; z-index: 5; inset: 0 -30vw 0 0; background: var(--experience-wipe); clip-path: inset(0 100% 0 0); pointer-events: none; }
 @media (min-width: 768px) {
   .experience-showcase > .shell,
   .experience-showcase .experience-stage {
@@ -440,7 +438,6 @@ button.experience-card { cursor: pointer; }
   .experience-film .experience-card { scroll-snap-align: start; }
   .experience-film .experience-card:nth-child(n+11) { display: none; }
   .experience-note { display: none; }
-  .experience-wipe { right: 0; }
 }
 .intro-band {
   padding-block: 72px;
