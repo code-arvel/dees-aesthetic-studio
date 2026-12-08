@@ -5,6 +5,11 @@
     "reset": "Choose a new password", "verify": "Verify your email"
 }[mode] %}
 {% block title %}{{ heading }} | Dee's Aesthetic Studio{% endblock %}
+{% block page_assets %}
+    {% if mode in ("login", "register") %}
+        <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+    {% endif %}
+{% endblock %}
 {% block content %}
     {% if mode in ("login", "register") %}
         {% include "auth/sign_in.html" %}
@@ -41,7 +46,7 @@
             {% if google_enabled and mode in ("login", "register") %}
                 <form method="post" action="{{ url_for('auth.google_login') }}" class="separate-action">
                     {{ csrf_field() }}
-                    <button class="button button-outline" type="submit">Continue with Google</button>
+                    <button class="button button-outline" type="submit">{% include "auth/google_icon.html" %} Continue with Google</button>
                 </form>
             {% endif %}
         </div>

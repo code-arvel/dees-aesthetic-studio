@@ -72,6 +72,9 @@ if (shop) {
     }
 
     shop.querySelectorAll('[data-add]').forEach(button => {
+        const icon = button.querySelector('[data-add-icon]');
+        const bagIcon = icon.firstElementChild.cloneNode(true);
+        let feedbackTimer;
         button.addEventListener('click', () => {
             const id = button.dataset.add;
             const input = button.dataset.quantityInput ? document.getElementById(button.dataset.quantityInput) : null;
@@ -85,8 +88,9 @@ if (shop) {
             bag.set(id, quantity + requested);
             renderBag();
             status.textContent = `${products.get(id).name} added. ${quantity + requested} in your preview bag.`;
-            button.querySelector('span').textContent = '✓';
-            setTimeout(() => { button.querySelector('span').textContent = '+'; }, 1100);
+            clearTimeout(feedbackTimer);
+            icon.textContent = '✓';
+            feedbackTimer = setTimeout(() => { icon.replaceChildren(bagIcon.cloneNode(true)); }, 1100);
         });
     });
     const quantityInput = shop.querySelector('#product-quantity');
