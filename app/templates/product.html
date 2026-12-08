@@ -11,7 +11,7 @@
         <button class="shop-bag" type="button" data-open-bag aria-haspopup="dialog">Your bag <span data-bag-count>0</span></button>
     </div>
     <div class="product-layout">
-        <div class="product-main-image"><img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }} — illustrative lash photography" width="800" height="1000"></div>
+        <div class="product-main-image"><img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}" width="800" height="1000"></div>
         <div class="product-information">
             <p class="eyebrow">{{ product.category }} / The studio collection</p>
             <h1 id="product-title">{{ product.name }}</h1>
@@ -41,7 +41,7 @@
             {% for item in related %}
                 <article class="shop-product">
                     <a class="shop-product-image" href="{{ url_for('public.product', product_id=item.id) }}" aria-label="View {{ item.name }}">
-                        <img src="{{ url_for('static', filename='images/' ~ item.image) }}" alt="{{ item.name }} — illustrative lash photography" width="800" height="1000" loading="lazy">
+                        <img src="{{ url_for('static', filename='images/' ~ item.image) }}" alt="{{ item.name }}" width="800" height="1000" loading="lazy">
                         <span class="shop-product-tag">{{ item.category }}</span>
                     </a>
                     <div class="shop-product-copy"><h3><a href="{{ url_for('public.product', product_id=item.id) }}">{{ item.name }}</a></h3><p>{{ item.description }}</p><div class="shop-product-bottom"><span class="shop-price">₦{{ '{:,}'.format(item.price) }}<small>Sample price</small></span><a class="product-view-link" href="{{ url_for('public.product', product_id=item.id) }}">View product ↗</a></div></div>

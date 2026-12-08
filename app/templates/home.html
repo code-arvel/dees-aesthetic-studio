@@ -80,31 +80,35 @@
                 <h2 id="styles-title">A style for your kind of stunning.</h2>
             </div>
         </div>
+        {% set finishes = [
+            ('Classic set', 'classic-set.png', 'Clean, everyday definition with an effortless finish.', false),
+            ('Mini hybrid set', 'mini-hybrid.png', 'A lighter blend of texture and soft fullness.', false),
+            ('Hybrid set', 'hybrid-set.png', 'A balance of definition, texture, and volume.', false),
+            ('Anime set', 'Anime-set.png', 'Separated, expressive peaks for a playful finish.', false),
+            ('Fox eye', 'Fox-eye.png', 'An elongated look with an outer-corner emphasis.', false),
+            ('Bottom', 'Bottom.png', 'A finishing touch for your lower lashes.', true),
+            ('Spikes', 'spikes.png', 'Add distinct peaks for extra texture and definition.', true),
+            ('Cat eye effect', 'cateye.png', 'An outer-corner accent to personalise your set.', true)
+        ] %}
+        {% macro finish_card(finish, number) %}
+            {% set name, image, description, extra = finish %}
+            <article class="style-card{% if name == 'Classic set' %} style-card-classic{% endif %}">
+                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ name }} lash styling" width="800" height="1000" loading="lazy"></div>
+                <div class="style-card-content">
+                    <div class="finish-meta"><span class="card-label">{{ '%02d'|format(number) }}</span>{% if extra %}<span class="finish-extra-label">Extras</span>{% endif %}</div>
+                    <h3>{{ name }}</h3>
+                    <p>{{ description }}</p>
+                </div>
+            </article>
+        {% endmacro %}
         <div class="style-grid">
-            <article class="style-card style-card-soft">
-                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/lash9.jpg') }}" alt="Softly fanned lashes around a brown eye" width="554" height="674" loading="lazy"></div>
-                <div class="style-card-content">
-                    <p class="card-label">01</p>
-                    <h3>Soft volume</h3>
-                    <p>Airy, fluttering dimension with a beautifully natural finish.</p>
-                </div>
-            </article>
-            <article class="style-card style-card-defined">
-                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/lash4.jpg') }}" alt="Close-up of curled, defined lash extensions" width="736" height="1185" loading="lazy"></div>
-                <div class="style-card-content">
-                    <p class="card-label">02</p>
-                    <h3>Defined classic</h3>
-                    <p>Clean, polished length that opens the eye with ease.</p>
-                </div>
-            </article>
-            <article class="style-card style-card-bold">
-                <div class="style-card-visual"><img src="{{ url_for('static', filename='images/lash7.jpg') }}" alt="Close-up of a full, dramatic lash set" width="1199" height="1329" loading="lazy"></div>
-                <div class="style-card-content">
-                    <p class="card-label">03</p>
-                    <h3>Full glamour</h3>
-                    <p>Statement texture and layered depth for your spotlight moments.</p>
-                </div>
-            </article>
+            {% for finish in finishes[:6] %}{{ finish_card(finish, loop.index) }}{% endfor %}
+        </div>
+        <div class="style-grid styles-more" id="styles-more">
+            {% for finish in finishes[6:] %}{{ finish_card(finish, loop.index + 6) }}{% endfor %}
+        </div>
+        <div class="styles-more-controls" data-styles-controls hidden>
+            <button class="button styles-toggle" type="button" aria-expanded="false" aria-controls="styles-more" data-styles-toggle>View more <span aria-hidden="true">↓</span></button>
         </div>
     </section>
     <section class="booking-band" id="booking" aria-labelledby="booking-title">
