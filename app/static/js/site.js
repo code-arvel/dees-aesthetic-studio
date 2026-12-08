@@ -64,6 +64,22 @@ document.addEventListener('click', event => {
 window.addEventListener('hashchange', updateSectionNavigation);
 updateSectionNavigation();
 
+// Keep six styles visible, with the remaining extras behind View more.
+const stylesMore = document.getElementById('styles-more');
+const stylesToggle = document.querySelector('[data-styles-toggle]');
+if (stylesMore && stylesToggle) {
+    stylesMore.hidden = true;
+    document.querySelector('[data-styles-controls]').hidden = false;
+    stylesToggle.addEventListener('click', () => {
+        const expanded = stylesToggle.getAttribute('aria-expanded') !== 'true';
+        stylesMore.hidden = !expanded;
+        stylesToggle.setAttribute('aria-expanded', String(expanded));
+        stylesToggle.firstChild.textContent = expanded ? 'View less ' : 'View more ';
+        stylesToggle.querySelector('span').textContent = expanded ? '↑' : '↓';
+        if (!expanded) stylesToggle.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    });
+}
+
 // Reveal homepage content below the hero as it enters the viewport.
 if (document.querySelector('.hero') && 'IntersectionObserver' in window) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -80,7 +96,7 @@ if (document.querySelector('.hero') && 'IntersectionObserver' in window) {
     if (!reducedMotion.matches) {
         elements.forEach(element => {
             // Stagger the desktop row; mobile cards reveal individually.
-            const delay = matchMedia('(min-width: 721px)').matches ? Math.max(0, styleCards.indexOf(element)) * 120 : 0;
+            const delay = matchMedia('(min-width: 721px)').matches ? Math.max(0, styleCards.indexOf(element)) % 3 * 120 : 0;
             element.style.setProperty('--reveal-delay', `${delay}ms`);
             element.classList.add('scroll-reveal');
             observer.observe(element);

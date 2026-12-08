@@ -1,12 +1,10 @@
 """Sample collection shared by the shop and product detail pages."""
 
 PRODUCTS = [
-    ('soft', 'Soft flutter lashes', 'Lashes', 'lash9.jpg', 7500, 'A softer kind of statement.'),
-    ('classic', 'The classic edit', 'Lashes', 'lash4.jpg', 8500, 'A considered finishing touch.'),
-    ('volume', 'Velvet volume', 'Lashes', 'lash7.jpg', 9500, 'Fullness with a little drama.'),
-    ('muse', 'The muse set', 'Lashes', 'lash6.jpg', 9000, 'For your signature look.'),
-    ('care', 'Lash care ritual', 'Aftercare', 'lash2.jpg', 5500, 'Make room for your daily ritual.'),
-    ('tools', 'The finishing kit', 'Accessories', 'lash3.jpg', 4500, 'The little details, beautifully considered.'),
+    ('lash-tray', 'Lash tray', 'Lashes', 'lash-tray.png', 7500, 'A collection of lash clusters for your beauty kit.'),
+    ('eyelash-curler', 'Eyelash curler', 'Accessories', 'lash-curlers.png', 4500, 'A classic curler for your beauty collection.'),
+    ('lash-tweezers', 'Lash tweezers', 'Accessories', 'tool-clip.png', 4500, 'Angled tweezers for your lash tool kit.'),
+    ('spoolie-brushes', 'Spoolie brushes', 'Aftercare', 'spoonlee.png', 5500, 'The little brushes that complete your lash routine.'),
 ]
 
 CATALOG = {

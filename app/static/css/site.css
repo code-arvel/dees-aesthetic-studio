@@ -498,6 +498,12 @@ button.experience-card { cursor: pointer; }
   gap: 26px;
   align-items: stretch;
 }
+#styles .styles-more { margin-top: 26px; }
+#styles .styles-more[hidden], .styles-more-controls[hidden] { display: none; }
+.styles-more-controls { display: flex; justify-content: center; margin-top: 32px; }
+.styles-toggle { border-radius: 999px; cursor: pointer; }
+.finish-meta { display: flex; align-items: baseline; gap: 12px; }
+.finish-extra-label { color: var(--rose-dark); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; }
 #styles .style-card {
   overflow: hidden;
   padding: 10px;
@@ -543,6 +549,12 @@ button.experience-card { cursor: pointer; }
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
+}
+#styles .style-card-classic .style-card-visual img {
+  object-position: center 70%;
+}
+#styles .style-card-classic .style-card-visual::before {
+  display: none;
 }
 #styles .style-card-visual span {
   position: relative;

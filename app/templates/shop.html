@@ -41,7 +41,7 @@
             {% for id, name, category, image, price, description in products %}
                 <article class="shop-product" data-product="{{ id }}" data-category="{{ category }}" data-name="{{ name }}" data-price="{{ price }}">
                     <a class="shop-product-image" href="{{ url_for('public.product', product_id=id) }}" aria-label="View {{ name }}">
-                        <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ name }} — illustrative lash photography" width="800" height="1000" loading="lazy">
+                        <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ name }}" width="800" height="1000" loading="lazy">
                         <span class="shop-product-tag">{{ category }}</span>
                         <span class="shop-product-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
                     </a>
