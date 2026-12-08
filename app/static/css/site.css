@@ -292,6 +292,14 @@ h3 {
 .hero-actions .button {
   border-radius: 999px;
 }
+.hero-actions .hero-button-outline {
+  background: transparent;
+  color: var(--rose-dark);
+}
+.hero-actions .hero-button-outline:hover {
+  border-color: var(--rose-dark);
+  background: var(--blush);
+}
 @keyframes hero-drift {
   from { transform: scale(1); }
   to { transform: scale(1.04); }
