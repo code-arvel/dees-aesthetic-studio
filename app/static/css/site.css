@@ -382,7 +382,7 @@ h3 {
   --card-width: clamp(150px, 18vw, 250px);
   --card-gap: 24px;
   position: relative; isolation: isolate;
-  width: min(1120px, calc(100% - 40px)); margin: -12px auto 0;
+  width: min(1120px, calc(100% - 40px)); margin: clamp(32px, 4vw, 56px) auto 0;
   height: calc(min(1120px, 100vw - 40px) * .3875 + 110px);
 }
 .experience-overview { display: flex; gap: var(--card-gap); padding-left: 4%; }
