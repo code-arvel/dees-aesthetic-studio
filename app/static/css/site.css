@@ -886,6 +886,11 @@ body:has(.flow-page) > main {
 .sign-in-form input::placeholder { color: var(--muted); }
 .sign-in-form input[aria-invalid="true"] { border-color: var(--rose-dark); }
 .sign-in-password { position: relative; }
+.sign-in-form .sign-in-label-row label { margin-bottom: 12px; }
+.sign-in-form .sign-in-password + .field-hint {
+  margin: 10px 0 0;
+  padding-inline: 4px;
+}
 .sign-in-content .sign-in-form .sign-in-password input { padding-right: 72px; }
 .sign-in-password button { position: absolute; top: 4px; right: 5px; min-width: 58px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--rose-dark); font: inherit; font-size: 12px; cursor: pointer; }
 .sign-in-content .button { width: 100%; min-height: 52px; border-radius: 999px; }
