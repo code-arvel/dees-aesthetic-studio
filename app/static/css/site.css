@@ -985,6 +985,12 @@ body:has(.flow-page) > main {
   padding-inline: 20px;
   min-height: 48px;
 }
+.account-form-page .button {
+  border-radius: 999px;
+}
+.account-form-page .flow-panel {
+  border-radius: 28px;
+}
 .flow-form input[type="checkbox"],
 .flow-form input[type="radio"] {
   width: 17px;
