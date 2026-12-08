@@ -880,6 +880,8 @@ body:has(.flow-page) > main {
 .sign-in-field label { display: inline-block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
 .sign-in-label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .sign-in-label-row a { color: var(--rose-dark); font-size: 12px; text-underline-offset: 3px; }
+.sign-in-forgot { display: flex; justify-content: flex-end; margin-top: 0; }
+.sign-in-forgot a { display: inline-flex; align-items: center; min-height: 24px; color: var(--rose-dark); font-size: 12px; text-underline-offset: 3px; }
 .sign-in-content .sign-in-form input:not([type="hidden"]) { min-height: 52px; margin: 0; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--petal); font-size: 16px; }
 .sign-in-form input::placeholder { color: var(--muted); }
 .sign-in-form input[aria-invalid="true"] { border-color: var(--rose-dark); }

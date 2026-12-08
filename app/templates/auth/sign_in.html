@@ -34,7 +34,6 @@
                 <div class="sign-in-field">
                     <div class="sign-in-label-row">
                         <label for="password">Password</label>
-                        {% if not registering %}<a href="{{ url_for('auth.forgot') }}">Forgot password?</a>{% endif %}
                     </div>
                     <div class="sign-in-password">
                         <input id="password" name="password" type="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" maxlength="128" required
@@ -43,6 +42,7 @@
                                {% if error %}aria-invalid="true"{% endif %}>
                         <button type="button" data-password-toggle aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
                     </div>
+                    {% if not registering %}<div class="sign-in-forgot"><a href="{{ url_for('auth.forgot') }}">Forgot password?</a></div>{% endif %}
                     {% if registering %}<p class="field-hint" id="password-hint">Use at least 12 characters.</p>{% endif %}
                 </div>
                 <button class="button sign-in-submit" type="submit">{{ 'Create account' if registering else 'Sign in' }} <span aria-hidden="true">↗</span></button>
