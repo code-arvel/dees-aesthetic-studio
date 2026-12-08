@@ -1,3 +1,4 @@
+{% set registering = mode == "register" %}
 <section class="shell flow-page sign-in-page" aria-labelledby="sign-in-title">
     <div class="sign-in-card">
         <div class="sign-in-art">
@@ -5,35 +6,45 @@
                  alt="A quiet moment at the studio as lash extensions are applied"
                  width="1200" height="1487">
             <div class="sign-in-art-copy">
-                <p>A little ritual.<br><em>All yours.</em></p>
+                {% if registering %}<p>Your next ritual.<br><em>Starts here.</em></p>{% else %}<p>A little ritual.<br><em>All yours.</em></p>{% endif %}
                 <span>Dee's Aesthetic Studio</span>
             </div>
         </div>
         <div class="sign-in-content">
             <p class="eyebrow">Your studio, your space</p>
-            <h1 id="sign-in-title">Welcome back.</h1>
-            <p class="sign-in-intro">A moment for you is waiting. Sign in to book your next visit and manage your appointments.</p>
+            <h1 id="sign-in-title">{{ 'Create Your Account' if registering else 'Welcome back.' }}</h1>
+            <p class="sign-in-intro">{% if registering %}Make a little space for yourself. Create an account to book your first visit and keep your appointments in one place.{% else %}A moment for you is waiting. Sign in to book your next visit and manage your appointments.{% endif %}</p>
             {% if error %}<p class="notice notice-error" id="sign-in-error" role="alert">{{ error }}</p>{% endif %}
-            <form class="flow-form sign-in-form" method="post" action="{{ url_for('auth.login') }}">
+            <form class="flow-form sign-in-form" method="post" action="{{ url_for('auth.register' if registering else 'auth.login') }}">
                 {{ csrf_field() }}
+                {% if registering %}
+                    <div class="sign-in-field">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" autocomplete="name" value="{{ name|default('') }}" maxlength="100" placeholder="Your full name" required
+                               {% if error %}aria-describedby="sign-in-error" aria-invalid="true"{% endif %}>
+                    </div>
+                {% endif %}
                 <div class="sign-in-field">
                     <label for="email">Email address</label>
-                    <input id="email" name="email" type="email" autocomplete="username"
+                    <input id="email" name="email" type="email" autocomplete="{{ 'email' if registering else 'username' }}"
                            value="{{ email|default('') }}" maxlength="254" placeholder="you@example.com" required
                            {% if error %}aria-describedby="sign-in-error" aria-invalid="true"{% endif %}>
                 </div>
                 <div class="sign-in-field">
                     <div class="sign-in-label-row">
                         <label for="password">Password</label>
-                        <a href="{{ url_for('auth.forgot') }}">Forgot password?</a>
+                        {% if not registering %}<a href="{{ url_for('auth.forgot') }}">Forgot password?</a>{% endif %}
                     </div>
                     <div class="sign-in-password">
-                        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required
-                               {% if error %}aria-describedby="sign-in-error" aria-invalid="true"{% endif %}>
+                        <input id="password" name="password" type="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" maxlength="128" required
+                               {% if registering %}minlength="12"{% endif %}
+                               {% if registering or error %}aria-describedby="{{ 'password-hint ' if registering else '' }}{{ 'sign-in-error' if error else '' }}"{% endif %}
+                               {% if error %}aria-invalid="true"{% endif %}>
                         <button type="button" data-password-toggle aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
                     </div>
+                    {% if registering %}<p class="field-hint" id="password-hint">Use at least 12 characters.</p>{% endif %}
                 </div>
-                <button class="button sign-in-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+                <button class="button sign-in-submit" type="submit">{{ 'Create account' if registering else 'Sign in' }} <span aria-hidden="true">↗</span></button>
             </form>
             {% if google_enabled %}
                 <div class="sign-in-divider"><span>or</span></div>
@@ -42,7 +53,11 @@
                     <button class="button button-outline" type="submit">Continue with Google</button>
                 </form>
             {% endif %}
-            <p class="sign-in-register">New to the studio? <a href="{{ url_for('auth.register') }}">Create an account <span aria-hidden="true">↗</span></a></p>
+            {% if registering %}
+                <p class="sign-in-register">Already part of the studio? <a href="{{ url_for('auth.login') }}">Sign in <span aria-hidden="true">↗</span></a></p>
+            {% else %}
+                <p class="sign-in-register">New to the studio? <a href="{{ url_for('auth.register') }}">Create an account <span aria-hidden="true">↗</span></a></p>
+            {% endif %}
             <p class="sign-in-footer">Thoughtful beauty. A space just for you.</p>
         </div>
     </div>

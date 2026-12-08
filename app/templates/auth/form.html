@@ -6,7 +6,7 @@
 }[mode] %}
 {% block title %}{{ heading }} | Dee's Aesthetic Studio{% endblock %}
 {% block content %}
-    {% if mode == "login" %}
+    {% if mode in ("login", "register") %}
         {% include "auth/sign_in.html" %}
     {% else %}
     <section class="shell flow-page flow-narrow account-form-page">
