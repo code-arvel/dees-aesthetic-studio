@@ -1,12 +1,18 @@
 const shop = document.querySelector('.shop-store');
 if (shop) {
     const cards = [...shop.querySelectorAll('[data-product]')];
-    const products = new Map(cards.map(card => [card.dataset.product, {
-        name: card.dataset.name,
-        price: Number(card.dataset.price),
-        image: card.querySelector('img').src
+    const catalog = JSON.parse(document.getElementById('shop-catalog').textContent);
+    const products = new Map(Object.entries(catalog).map(([id, product]) => [id, {
+        ...product, image: new URL(`/static/images/${product.image}`, location.origin).href
     }]));
     const bag = new Map();
+    const storageKey = 'dees-preview-bag-v1';
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+        Object.entries(saved).forEach(([id, quantity]) => {
+            if (products.has(id) && Number.isInteger(quantity) && quantity > 0 && quantity <= 99) bag.set(id, quantity);
+        });
+    } catch { /* The bag still works when browser storage is unavailable. */ }
     const dialog = document.querySelector('.shop-bag-dialog');
     const items = dialog.querySelector('[data-bag-items]');
     const status = shop.querySelector('[data-shop-status]');
@@ -32,6 +38,7 @@ if (shop) {
     });
 
     function renderBag() {
+        try { sessionStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(bag))); } catch { /* Keep this visit's bag in memory. */ }
         items.replaceChildren();
         let count = 0, total = 0;
         bag.forEach((quantity, id) => {
@@ -67,16 +74,26 @@ if (shop) {
     shop.querySelectorAll('[data-add]').forEach(button => {
         button.addEventListener('click', () => {
             const id = button.dataset.add;
+            const input = button.dataset.quantityInput ? document.getElementById(button.dataset.quantityInput) : null;
+            if (input && !input.reportValidity()) return;
+            const requested = input ? Number(input.value) : 1;
             const quantity = bag.get(id) || 0;
-            if (quantity >= 99) {
+            if (quantity + requested > 99) {
                 status.textContent = 'The preview bag limit is 99 of each item.';
                 return;
             }
-            bag.set(id, quantity + 1);
+            bag.set(id, quantity + requested);
             renderBag();
-            status.textContent = `${products.get(id).name} added. ${quantity + 1} in your preview bag.`;
+            status.textContent = `${products.get(id).name} added. ${quantity + requested} in your preview bag.`;
             button.querySelector('span').textContent = '✓';
             setTimeout(() => { button.querySelector('span').textContent = '+'; }, 1100);
+        });
+    });
+    const quantityInput = shop.querySelector('#product-quantity');
+    shop.querySelectorAll('[data-quantity-step]').forEach(button => {
+        button.addEventListener('click', () => {
+            const current = Number(quantityInput.value);
+            quantityInput.value = Math.max(1, Math.min(99, (Number.isFinite(current) ? current : 1) + Number(button.dataset.quantityStep)));
         });
     });
     items.addEventListener('click', event => {

@@ -55,7 +55,7 @@
                      aria-label="Main navigation">
                     {{ nav_item('public.home', 'The experience', 'home', request.endpoint == 'public.home', 'experience') }}
                     {{ nav_item('public.home', 'Lash styles', 'styles', false, 'styles') }}
-                    {{ nav_item('public.shop', 'Shop', 'shop', request.endpoint == 'public.shop') }}
+                    {{ nav_item('public.shop', 'Shop', 'shop', request.endpoint in ('public.shop', 'public.product')) }}
                     {% if g.user and g.user.role == "artist" %}
                         {{ nav_item('studio_admin.dashboard', 'Studio dashboard', 'dashboard', request.blueprint == 'studio_admin') }}
                     {% else %}

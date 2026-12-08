@@ -5,14 +5,6 @@
     <script src="{{ url_for('static', filename='js/shop.js') }}" defer></script>
 {% endblock %}
 {% block content %}
-{% set products = [
-    ('soft', 'Soft flutter lashes', 'Lashes', 'lash9.jpg', 7500, 'A softer kind of statement.'),
-    ('classic', 'The classic edit', 'Lashes', 'lash4.jpg', 8500, 'A considered finishing touch.'),
-    ('volume', 'Velvet volume', 'Lashes', 'lash7.jpg', 9500, 'Fullness with a little drama.'),
-    ('muse', 'The muse set', 'Lashes', 'lash6.jpg', 9000, 'For your signature look.'),
-    ('care', 'Lash care ritual', 'Aftercare', 'lash2.jpg', 5500, 'Make room for your daily ritual.'),
-    ('tools', 'The finishing kit', 'Accessories', 'lash3.jpg', 4500, 'The little details, beautifully considered.')
-] %}
 <section class="shop-store shell flow-page" aria-labelledby="shop-title">
     <div class="shop-toolbar">
         <button class="shop-bag" type="button" data-open-bag aria-haspopup="dialog">
@@ -48,13 +40,13 @@
         <div class="shop-products">
             {% for id, name, category, image, price, description in products %}
                 <article class="shop-product" data-product="{{ id }}" data-category="{{ category }}" data-name="{{ name }}" data-price="{{ price }}">
-                    <div class="shop-product-image">
+                    <a class="shop-product-image" href="{{ url_for('public.product', product_id=id) }}" aria-label="View {{ name }}">
                         <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ name }} — illustrative lash photography" width="800" height="1000" loading="lazy">
                         <span class="shop-product-tag">{{ category }}</span>
                         <span class="shop-product-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
-                    </div>
+                    </a>
                     <div class="shop-product-copy">
-                        <h3>{{ name }}</h3><p>{{ description }}</p>
+                        <h3><a href="{{ url_for('public.product', product_id=id) }}">{{ name }}</a></h3><p>{{ description }}</p>
                         <div class="shop-product-bottom">
                             <span class="shop-price">₦{{ '{:,}'.format(price) }}<small>Sample price</small></span>
                             <button type="button" data-add="{{ id }}" aria-label="Add {{ name }} to preview bag">Add to bag <span aria-hidden="true">+</span></button>
@@ -67,11 +59,5 @@
     </div>
     <div class="shop-bottom-note"><span aria-hidden="true">✳</span><p>Not sure which look is yours?<br><a href="{{ url_for('booking.new') }}">Let’s find it together at the studio ↗</a></p></div>
 </section>
-<dialog class="shop-bag-dialog" aria-labelledby="bag-title">
-    <div class="shop-bag-header"><div><p class="eyebrow">Your little collection</p><h2 id="bag-title">In your bag.</h2></div><button type="button" data-close-bag aria-label="Close bag">×</button></div>
-    <p class="shop-bag-disclaimer">This is a preview bag. Products and prices are samples; no orders or payments are taken.</p>
-    <div data-bag-items class="shop-bag-items"></div>
-    <div class="shop-bag-total"><span>Sample subtotal</span><strong data-bag-total>₦0</strong></div>
-    <button class="button" type="button" data-close-bag>Continue exploring <span aria-hidden="true">↗</span></button>
-</dialog>
+{% include "shop_bag.html" %}
 {% endblock %}

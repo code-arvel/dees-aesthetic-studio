@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | Dee's Aesthetic Studio{% endblock %}
+{% block page_assets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+    <script src="{{ url_for('static', filename='js/shop.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<section class="shop-store product-page shell flow-page" aria-labelledby="product-title">
+    <div class="product-topbar">
+        <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.shop') }}">Shop</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.name }}</span></nav>
+        <button class="shop-bag" type="button" data-open-bag aria-haspopup="dialog">Your bag <span data-bag-count>0</span></button>
+    </div>
+    <div class="product-layout">
+        <div class="product-main-image"><img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }} — illustrative lash photography" width="800" height="1000"></div>
+        <div class="product-information">
+            <p class="eyebrow">{{ product.category }} / The studio collection</p>
+            <h1 id="product-title">{{ product.name }}</h1>
+            <p class="product-description">{{ product.description }}</p>
+            <p class="product-detail-price">₦{{ '{:,}'.format(product.price) }} <span>Sample price</span></p>
+            <div class="product-purchase">
+                <label for="product-quantity">Quantity</label>
+                <div class="product-purchase-row">
+                    <div class="product-stepper">
+                        <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                        <input id="product-quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required>
+                        <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button class="button" type="button" data-add="{{ product.id }}" data-quantity-input="product-quantity">Add to bag <span aria-hidden="true">+</span></button>
+                </div>
+            </div>
+            <p class="product-feedback" data-shop-status role="status" aria-live="polite" aria-atomic="true"></p>
+            <p class="product-preview">Part of our preview collection. The image, product details, and price are placeholders. Orders and payments are not available yet.</p>
+            <details class="product-details" open><summary>About this piece</summary><p>{{ product.description }} This selection is part of the {{ product.category|lower }} edit from Dee's Aesthetic Studio.</p></details>
+            <details class="product-details"><summary>Product information</summary><p>Final specifications, contents, and care instructions will be added when the collection launches.</p></details>
+            <a class="product-back" href="{{ url_for('public.shop', _anchor='collection') }}">← Back to the collection</a>
+        </div>
+    </div>
+    <div class="product-related">
+        <p class="eyebrow">Keep exploring</p><h2>A little more to love.</h2>
+        <div class="shop-products">
+            {% for item in related %}
+                <article class="shop-product">
+                    <a class="shop-product-image" href="{{ url_for('public.product', product_id=item.id) }}" aria-label="View {{ item.name }}">
+                        <img src="{{ url_for('static', filename='images/' ~ item.image) }}" alt="{{ item.name }} — illustrative lash photography" width="800" height="1000" loading="lazy">
+                        <span class="shop-product-tag">{{ item.category }}</span>
+                    </a>
+                    <div class="shop-product-copy"><h3><a href="{{ url_for('public.product', product_id=item.id) }}">{{ item.name }}</a></h3><p>{{ item.description }}</p><div class="shop-product-bottom"><span class="shop-price">₦{{ '{:,}'.format(item.price) }}<small>Sample price</small></span><a class="product-view-link" href="{{ url_for('public.product', product_id=item.id) }}">View product ↗</a></div></div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% include "shop_bag.html" %}
+{% endblock %}
