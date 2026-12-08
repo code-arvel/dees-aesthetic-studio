@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "form_fields.html" import csrf_field, sign_out %}
+{% from "form_fields.html" import csrf_field %}
 {% macro appointment_details(appointment) %}
     <div class="appointment-summary">
         <div>
@@ -50,14 +50,13 @@
                 {% endfor %}
             </section>
         </div>
-        <div class="flow-actions auth-links">
-            {% if google_enabled and not g.user.google_sub %}
+        {% if google_enabled and not g.user.google_sub %}
+            <div class="flow-actions auth-links">
                 <form method="post" action="{{ url_for('auth.google_link') }}">
                     {{ csrf_field() }}
                     <button class="text-button" type="submit">Connect Google</button>
                 </form>
-            {% endif %}
-            {{ sign_out() }}
-        </div>
+            </div>
+        {% endif %}
     </section>
 {% endblock %}

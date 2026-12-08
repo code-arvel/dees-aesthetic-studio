@@ -115,6 +115,19 @@ class BookingIntegrationTests(unittest.TestCase):
         return self.post(client, "/book", selection, service=str(self.service["_id"]),
                          day=str(self.day), start=(start or self.start).isoformat(), duration="60")
 
+    def test_customer_can_sign_out_from_booking_and_public_pages(self):
+        customer = self.customer()
+        for path in ("/book", "/", "/appointments"):
+            with self.subTest(path=path):
+                response = customer.get(path)
+                self.assertIn(b'class="nav-sign-out" method="post" action="/sign-out"', response.data)
+                self.assertEqual(response.headers["Cache-Control"], "no-store")
+        self.assertEqual(customer.post("/sign-out").status_code, 400)
+        self.assertEqual(self.post(customer, "/sign-out", "/book").location, "/")
+        self.assertEqual(customer.get("/book").location, "/sign-in")
+        self.assertNotIn(b'class="nav-sign-out"', customer.get("/").data)
+        self.assertEqual(self.login(customer, ARTIST_EMAIL).location, "/admin/")
+
     def test_artist_approves_and_customer_controls_only_their_own_appointment(self):
         customer = self.customer()
         artist = self.artist()

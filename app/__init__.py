@@ -1,7 +1,7 @@
 from zoneinfo import ZoneInfo
 
 from authlib.integrations.flask_client import OAuth
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, g, render_template, request
 from flask_wtf.csrf import CSRFError
 
 from app.config import Config
@@ -53,7 +53,9 @@ def create_app(config_overrides=None):
 
     @app.after_request
     def protect_private_responses(response):
-        if request.blueprint in {"auth", "booking", "studio_admin"}:
+        if request.blueprint in {"auth", "booking", "studio_admin"} or (
+            g.get("user") and response.mimetype == "text/html"
+        ):
             response.headers["Cache-Control"] = "no-store"
             response.headers["Referrer-Policy"] = "strict-origin"
         return response

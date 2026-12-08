@@ -148,6 +148,19 @@ a {
   height: 20px;
   flex-shrink: 0;
 }
+.nav-sign-out {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.nav-sign-out .nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
 .menu-toggle {
   display: none;
   border: 0;
@@ -1133,9 +1146,6 @@ button.button,
 .studio-nav a[aria-current="page"] {
   color: var(--rose-dark);
   font-weight: 700;
-}
-.studio-nav form {
-  margin-left: auto;
 }
 .hours-row {
   display: grid;

@@ -1,3 +1,4 @@
+{% from "form_fields.html" import csrf_field %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -65,6 +66,17 @@
                             {{ nav_item('auth.login', 'Sign in', 'account', request.blueprint == 'auth') }}
                         {% endif %}
                         {{ nav_item('booking.new', 'Book a visit', 'calendar', request.blueprint == 'booking' and request.endpoint != 'booking.mine') }}
+                    {% endif %}
+                    {% if g.user %}
+                        <form class="nav-sign-out" method="post" action="{{ url_for('auth.logout') }}">
+                            {{ csrf_field() }}
+                            <button class="nav-item" type="submit">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4"/>
+                                </svg>
+                                <span>Sign out</span>
+                            </button>
+                        </form>
                     {% endif %}
                 </nav>
             </div>

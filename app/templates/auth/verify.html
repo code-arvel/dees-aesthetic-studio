@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "form_fields.html" import csrf_field, sign_out %}
+{% from "form_fields.html" import csrf_field %}
 {% block title %}Verify your email | Lash Studio{% endblock %}
 {% block content %}
     <section class="shell flow-page flow-narrow">
@@ -10,7 +10,6 @@
                 {{ csrf_field() }}
                 <button type="submit" class="button">Resend verification email</button>
             </form>
-            {{ sign_out() }}
         </div>
     </section>
 {% endblock %}
