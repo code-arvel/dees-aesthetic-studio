@@ -880,7 +880,7 @@ body:has(.flow-page) > main {
 .sign-in-field label { display: inline-block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
 .sign-in-label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .sign-in-label-row a { color: var(--rose-dark); font-size: 12px; text-underline-offset: 3px; }
-.sign-in-content .sign-in-form input:not([type="hidden"]) { min-height: 52px; margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--petal); font-size: 16px; }
+.sign-in-content .sign-in-form input:not([type="hidden"]) { min-height: 52px; margin: 0; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--petal); font-size: 16px; }
 .sign-in-form input::placeholder { color: var(--muted); }
 .sign-in-form input[aria-invalid="true"] { border-color: var(--rose-dark); }
 .sign-in-password { position: relative; }
@@ -979,6 +979,11 @@ body:has(.flow-page) > main {
 }
 .flow-form textarea {
   resize: vertical;
+}
+.account-form-page .flow-form input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
+  border-radius: 999px;
+  padding-inline: 20px;
+  min-height: 48px;
 }
 .flow-form input[type="checkbox"],
 .flow-form input[type="radio"] {

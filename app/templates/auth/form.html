@@ -9,7 +9,7 @@
     {% if mode == "login" %}
         {% include "auth/sign_in.html" %}
     {% else %}
-    <section class="shell flow-page flow-narrow">
+    <section class="shell flow-page flow-narrow account-form-page">
         <h1>{{ heading }}</h1>
         <div class="flow-panel">
             {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
