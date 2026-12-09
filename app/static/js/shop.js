@@ -52,12 +52,27 @@ if (shop) {
             const details = node('div');
             details.append(node('h3', product.name), node('p', money(product.price * quantity)));
             const controls = node('div', undefined, 'shop-quantity');
-            for (const [action, label, text] of [['decrease', 'Decrease quantity', '−'], ['increase', 'Increase quantity', '+'], ['remove', 'Remove', 'Remove']]) {
+            for (const [action, label, text] of [['decrease', 'Decrease quantity', '−'], ['increase', 'Increase quantity', '+'], ['remove', 'Delete', '']]) {
                 const button = node('button', text);
                 button.type = 'button';
                 button.dataset.action = action;
                 button.dataset.id = id;
                 button.setAttribute('aria-label', `${label}: ${product.name}`);
+                if (action === 'remove') {
+                    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    icon.setAttribute('viewBox', '0 0 24 24');
+                    icon.setAttribute('fill', 'none');
+                    icon.setAttribute('stroke', 'currentColor');
+                    icon.setAttribute('stroke-width', '1.7');
+                    icon.setAttribute('stroke-linecap', 'round');
+                    icon.setAttribute('stroke-linejoin', 'round');
+                    icon.setAttribute('aria-hidden', 'true');
+                    icon.setAttribute('focusable', 'false');
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', 'M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6');
+                    icon.append(path);
+                    button.append(icon);
+                }
                 button.disabled = action === 'increase' && quantity >= 99;
                 controls.append(button);
                 if (action === 'decrease') controls.append(node('span', String(quantity)));

@@ -69,7 +69,9 @@ body:has(.shop-bag-dialog[open]) { overflow: hidden; }
 .shop-bag-item p { margin: 0; color: var(--muted); font-size: 13px; }
 .shop-quantity { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .shop-quantity button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--rose-dark); font: inherit; cursor: pointer; }
-.shop-quantity button[data-action="remove"] { margin-left: auto; padding-inline: 10px; border: 0; border-radius: 0; background: transparent; font-size: 12px; text-decoration: underline; }
+.shop-quantity button[data-action="remove"] { display: inline-flex; align-items: center; justify-content: center; width: 44px; margin-left: auto; padding: 10px; border: 1px solid var(--rose-dark); border-radius: 50%; background: var(--blush); color: var(--rose-dark); }
+.shop-quantity button[data-action="remove"] svg { width: 20px; height: 20px; }
+.shop-quantity button[data-action="remove"]:hover { background: var(--rose-dark); color: var(--white); }
 .shop-quantity button:disabled { opacity: .45; cursor: default; }
 .shop-bag-total { display: flex; justify-content: space-between; gap: 12px; margin-block: 24px; font-size: 14px; }
 .shop-bag-dialog > .button { width: 100%; border-radius: 999px; }
