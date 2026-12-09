@@ -4,7 +4,7 @@
 .shop-bag { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--rose-dark); font: inherit; font-size: 13px; cursor: pointer; }
 .shop-bag svg { width: 21px; height: 21px; }
 .shop-bag > span { display: grid; place-items: center; min-width: 25px; height: 25px; border-radius: 50%; background: var(--blush); font-size: 11px; }
-.shop-introduction { display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; align-items: center; margin-bottom: 64px; }
+.shop-introduction { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 48px; }
 .shop-editorial { padding-block: 20px; }
 .shop-small-tag { font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; }
 .shop-editorial .shop-small-tag { color: var(--rose-dark); }
@@ -69,10 +69,15 @@ body:has(.shop-bag-dialog[open]) { overflow: hidden; }
 .shop-bag-item p { margin: 0; color: var(--muted); font-size: 13px; }
 .shop-quantity { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .shop-quantity button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--rose-dark); font: inherit; cursor: pointer; }
-.shop-quantity button[data-action="remove"] { margin-left: auto; padding-inline: 10px; border: 0; border-radius: 0; background: transparent; font-size: 12px; text-decoration: underline; }
+.shop-quantity button[data-action="remove"] { display: inline-flex; align-items: center; justify-content: center; width: 44px; margin-left: auto; padding: 10px; border: 1px solid var(--rose-dark); border-radius: 50%; background: var(--blush); color: var(--rose-dark); }
+.shop-quantity button[data-action="remove"] svg { width: 20px; height: 20px; }
+.shop-quantity button[data-action="remove"]:hover { background: var(--rose-dark); color: var(--white); }
 .shop-quantity button:disabled { opacity: .45; cursor: default; }
 .shop-bag-total { display: flex; justify-content: space-between; gap: 12px; margin-block: 24px; font-size: 14px; }
 .shop-bag-dialog > .button { width: 100%; border-radius: 999px; }
+.shop-bag-dialog .shop-checkout:disabled { opacity: .65; cursor: not-allowed; }
+.shop-bag-dialog .shop-checkout:disabled:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+.shop-checkout-availability { margin: 8px 0 18px; color: var(--muted); text-align: center; font-size: 12px; }
 @media (max-width: 1024px) {
   .shop-introduction { gap: 24px; }
   .shop-products { grid-template-columns: repeat(2, minmax(0,1fr)); }

@@ -24,6 +24,13 @@
                         <span class="brand-tagline">Artistry for your eyes</span>
                     </span>
                 </a>
+                <div class="header-actions">
+                {% if request.endpoint in ('public.shop', 'public.product') %}
+                    <button class="header-bag" type="button" data-open-bag aria-label="Open shopping bag" aria-haspopup="dialog">
+                        {% include "shop_bag_icon.html" %}
+                        <span data-bag-count hidden>0</span>
+                    </button>
+                {% endif %}
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
                         <path class="menu-open-icon" d="M4 6h16M4 12h16M4 18h16"/>
@@ -31,6 +38,7 @@
                     </svg>
                     <span class="sr-only">Open menu</span>
                 </button>
+                </div>
                 {% macro nav_item(endpoint, label, icon, active=false, anchor=none) %}
                     <a class="nav-item" href="{{ url_for(endpoint, _anchor=anchor) }}"{% if active %} aria-current="page"{% endif %}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

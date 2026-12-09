@@ -52,12 +52,27 @@ if (shop) {
             const details = node('div');
             details.append(node('h3', product.name), node('p', money(product.price * quantity)));
             const controls = node('div', undefined, 'shop-quantity');
-            for (const [action, label, text] of [['decrease', 'Decrease quantity', '−'], ['increase', 'Increase quantity', '+'], ['remove', 'Remove', 'Remove']]) {
+            for (const [action, label, text] of [['decrease', 'Decrease quantity', '−'], ['increase', 'Increase quantity', '+'], ['remove', 'Delete', '']]) {
                 const button = node('button', text);
                 button.type = 'button';
                 button.dataset.action = action;
                 button.dataset.id = id;
                 button.setAttribute('aria-label', `${label}: ${product.name}`);
+                if (action === 'remove') {
+                    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    icon.setAttribute('viewBox', '0 0 24 24');
+                    icon.setAttribute('fill', 'none');
+                    icon.setAttribute('stroke', 'currentColor');
+                    icon.setAttribute('stroke-width', '1.7');
+                    icon.setAttribute('stroke-linecap', 'round');
+                    icon.setAttribute('stroke-linejoin', 'round');
+                    icon.setAttribute('aria-hidden', 'true');
+                    icon.setAttribute('focusable', 'false');
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', 'M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6');
+                    icon.append(path);
+                    button.append(icon);
+                }
                 button.disabled = action === 'increase' && quantity >= 99;
                 controls.append(button);
                 if (action === 'decrease') controls.append(node('span', String(quantity)));
@@ -67,7 +82,11 @@ if (shop) {
             items.append(row);
         });
         if (!count) items.append(node('p', 'Your bag is waiting for a little beauty. Explore the collection to add a favourite.'));
-        shop.querySelector('[data-bag-count]').textContent = count;
+        document.querySelectorAll('[data-bag-count]').forEach(badge => {
+            badge.textContent = count;
+            badge.hidden = count === 0;
+        });
+        document.querySelectorAll('[data-open-bag]').forEach(button => button.setAttribute('aria-label', `Open shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`));
         dialog.querySelector('[data-bag-total]').textContent = money(total);
     }
 
@@ -111,7 +130,7 @@ if (shop) {
         const replacement = [...items.querySelectorAll('button')].find(item => item.dataset.id === id && item.dataset.action === action && !item.disabled);
         (replacement || items.querySelector('button') || dialog.querySelector('[data-close-bag]')).focus();
     });
-    shop.querySelector('[data-open-bag]').addEventListener('click', () => dialog.showModal());
+    document.querySelectorAll('[data-open-bag]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
     dialog.querySelectorAll('[data-close-bag]').forEach(button => button.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', event => {
         if (event.target !== dialog) return;

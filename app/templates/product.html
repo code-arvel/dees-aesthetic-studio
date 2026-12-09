@@ -8,7 +8,6 @@
 <section class="shop-store product-page shell flow-page" aria-labelledby="product-title">
     <div class="product-topbar">
         <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.shop') }}">Shop</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.name }}</span></nav>
-        <button class="shop-bag" type="button" data-open-bag aria-haspopup="dialog">Your bag <span data-bag-count>0</span></button>
     </div>
     <div class="product-layout">
         <div class="product-main-image"><img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}" width="800" height="1000"></div>
@@ -29,7 +28,6 @@
                 </div>
             </div>
             <p class="product-feedback" data-shop-status role="status" aria-live="polite" aria-atomic="true"></p>
-            <p class="product-preview">Part of our preview collection. The image, product details, and price are placeholders. Orders and payments are not available yet.</p>
             <details class="product-details" open><summary>About this piece</summary><p>{{ product.description }} This selection is part of the {{ product.category|lower }} edit from Dee's Aesthetic Studio.</p></details>
             <details class="product-details"><summary>Product information</summary><p>Final specifications, contents, and care instructions will be added when the collection launches.</p></details>
             <a class="product-back" href="{{ url_for('public.shop', _anchor='collection') }}">← Back to the collection</a>
