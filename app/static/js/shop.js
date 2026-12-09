@@ -82,7 +82,11 @@ if (shop) {
             items.append(row);
         });
         if (!count) items.append(node('p', 'Your bag is waiting for a little beauty. Explore the collection to add a favourite.'));
-        shop.querySelector('[data-bag-count]').textContent = count;
+        document.querySelectorAll('[data-bag-count]').forEach(badge => {
+            badge.textContent = count;
+            badge.hidden = count === 0;
+        });
+        document.querySelectorAll('[data-open-bag]').forEach(button => button.setAttribute('aria-label', `Open shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`));
         dialog.querySelector('[data-bag-total]').textContent = money(total);
     }
 
@@ -126,7 +130,7 @@ if (shop) {
         const replacement = [...items.querySelectorAll('button')].find(item => item.dataset.id === id && item.dataset.action === action && !item.disabled);
         (replacement || items.querySelector('button') || dialog.querySelector('[data-close-bag]')).focus();
     });
-    shop.querySelector('[data-open-bag]').addEventListener('click', () => dialog.showModal());
+    document.querySelectorAll('[data-open-bag]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
     dialog.querySelectorAll('[data-close-bag]').forEach(button => button.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', event => {
         if (event.target !== dialog) return;
