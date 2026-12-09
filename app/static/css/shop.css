@@ -4,7 +4,7 @@
 .shop-bag { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--rose-dark); font: inherit; font-size: 13px; cursor: pointer; }
 .shop-bag svg { width: 21px; height: 21px; }
 .shop-bag > span { display: grid; place-items: center; min-width: 25px; height: 25px; border-radius: 50%; background: var(--blush); font-size: 11px; }
-.shop-introduction { display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; align-items: center; margin-bottom: 64px; }
+.shop-introduction { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 48px; }
 .shop-editorial { padding-block: 20px; }
 .shop-small-tag { font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; }
 .shop-editorial .shop-small-tag { color: var(--rose-dark); }

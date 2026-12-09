@@ -6,6 +6,7 @@
 {% endblock %}
 {% block content %}
 <section class="shop-store shell flow-page" aria-labelledby="shop-title">
+    <h1 class="sr-only" id="shop-title">Shop Dee's Aesthetic Studio</h1>
     <div class="shop-toolbar">
         <button class="shop-bag" type="button" data-open-bag aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
@@ -13,16 +14,11 @@
         </button>
     </div>
     <div class="shop-introduction">
-        <div class="shop-editorial">
-            <h1 id="shop-title">Your Everyday.<br><em>A Little Elevated.</em></h1>
-            <p>Lash looks and little rituals for your beauty shelf. Find something that feels like you.</p>
-            <a class="shop-text-link" href="#collection">Explore the collection <span aria-hidden="true">↘</span></a>
-        </div>
-        <a class="shop-feature" href="#collection" aria-label="Explore the lash collection">
+        <a class="shop-feature" href="#collection" aria-label="Buy now — explore the product collection">
             <img src="{{ url_for('static', filename='images/lash6.jpg') }}" alt="Beauty portrait showing long, curled lashes" width="736" height="736">
             <div class="shop-feature-copy">
                 <p>Small details.<br><em>Big energy.</em></p>
-                <span class="shop-feature-link">Find your finish <span aria-hidden="true">↗</span></span>
+                <span class="shop-feature-link">Buy now <span aria-hidden="true">↗</span></span>
             </div>
         </a>
     </div>
