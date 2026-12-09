@@ -75,6 +75,9 @@ body:has(.shop-bag-dialog[open]) { overflow: hidden; }
 .shop-quantity button:disabled { opacity: .45; cursor: default; }
 .shop-bag-total { display: flex; justify-content: space-between; gap: 12px; margin-block: 24px; font-size: 14px; }
 .shop-bag-dialog > .button { width: 100%; border-radius: 999px; }
+.shop-bag-dialog .shop-checkout:disabled { opacity: .65; cursor: not-allowed; }
+.shop-bag-dialog .shop-checkout:disabled:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+.shop-checkout-availability { margin: 8px 0 18px; color: var(--muted); text-align: center; font-size: 12px; }
 @media (max-width: 1024px) {
   .shop-introduction { gap: 24px; }
   .shop-products { grid-template-columns: repeat(2, minmax(0,1fr)); }
